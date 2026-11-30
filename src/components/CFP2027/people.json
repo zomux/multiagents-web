@@ -25,14 +25,6 @@
       "status": "Confirmed"
     },
     {
-      "name": "Samy Bengio",
-      "affiliation": "Apple · EPFL",
-      "bio": "How capability scales as AI systems grow more composite.",
-      "image": "samy_bengio",
-      "url": "https://bengio.abracadoudou.com/",
-      "status": "Tentative"
-    },
-    {
       "name": "Aaron Courville",
       "affiliation": "Mila · Université de Montréal",
       "bio": "Learning robust social strategies with LLM agents.",
