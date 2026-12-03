@@ -32,7 +32,7 @@ const SECTIONS = [
 
 const MILESTONES = [
   ['Submissions due', 'November 20, 2026 · 23:59 AoE', '2026-11-20T23:59:00-12:00'],
-  ['Notifications', 'December 2, 2026', '2026-12-02T23:59:00-12:00'],
+  ['Notifications', 'December 6, 2026', '2026-12-06T23:59:00-12:00'],
   ['Workshop begins', 'February 23, 2027', '2027-02-23T08:30:00-05:00'],
 ];
 
@@ -70,7 +70,7 @@ const LEGEND = [['talk', 'Invited talk'], ['oral', 'Contributed'], ['poster', 'P
 const DATES = [
   ['Oct 2, 2026', 'Call for participation'],
   ['Nov 20, 2026', 'Paper submission deadline (23:59 AoE)', true],
-  ['Dec 2, 2026', 'Notification of acceptance'],
+  ['Dec 6, 2026', 'Notification of acceptance'],
   ['Feb 23, 2027', 'Workshop, Montréal'],
 ];
 
