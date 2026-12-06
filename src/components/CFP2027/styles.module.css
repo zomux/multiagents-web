@@ -248,3 +248,8 @@ a.ed:hover { transform: translateY(-3px); box-shadow: var(--shadow); text-decora
   .heroBg, .toTop, .countdownWrap, .subnav { display: none; }
   .section { padding: 28px 0; }
 }
+
+.sponsors { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; margin-top: 24px; }
+.sponsor { display: inline-flex; align-items: center; justify-content: center; padding: 18px 28px; background: #fff; border: 1px solid rgba(0,0,0,.08); border-radius: 14px; transition: transform .15s ease, box-shadow .15s ease; }
+.sponsor:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.sponsor img { display: block; height: 112px; width: auto; }

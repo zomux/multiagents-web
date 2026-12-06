@@ -28,6 +28,7 @@ const SECTIONS = [
   ['submit', 'Submit'],
   ['organizers', 'Organizers'],
   ['series', 'Past editions'],
+  ['sponsors', 'Sponsors'],
 ];
 
 const MILESTONES = [
@@ -341,6 +342,14 @@ export default function CFP2027() {
           <Link className={clsx(styles.ed, styles.reveal)} to="/2025-agenda/"><span>AAAI-25 · Workshop · Philadelphia</span><h3>WMAC 2025</h3><div className={styles.nums}><p><b>33</b>submissions</p><p><b>178</b>registered</p></div></Link>
           <Link className={clsx(styles.ed, styles.reveal)} to="/2026/"><span>AAAI-26 · Bridge Program · Singapore</span><h3>WMAC 2026</h3><div className={styles.nums}><p><b>42</b>submissions</p><p><b>360</b>registered</p></div></Link>
           <div className={clsx(styles.ed, styles.now, styles.reveal)}><span>AAAI-27 · Workshop · Montréal</span><h3>WMAC 2027</h3><div className={styles.nums}><p><b>40–50</b>expected submissions</p></div></div>
+        </div>
+      </Section>
+
+      <Section id="sponsors" kicker="Support" title="Sponsors" sub="We thank our sponsors for supporting WMAC 2027.">
+        <div className={styles.sponsors}>
+          <a className={styles.sponsor} href="https://www.salesforce.com/" target="_blank" rel="noopener noreferrer">
+            <img src="/2027/salesforce.svg" alt="Salesforce" width="160" height="112" />
+          </a>
         </div>
       </Section>
 
