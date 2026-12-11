@@ -20,8 +20,8 @@ const EVENT_JSONLD = JSON.stringify({
 });
 
 const SECTIONS = [
-  ['overview', 'Overview'],
   ['topics', 'Topics'],
+  ['overview', 'Overview'],
   ['speakers', 'Speakers'],
   ['schedule', 'Schedule'],
   ['dates', 'Dates'],
@@ -62,8 +62,8 @@ const SCHEDULE = [
   ['16:05', 'Oral presentation 2', '20 min', 'oral'],
   ['16:25', 'Invited talk 4', '45 min', 'talk'],
   ['17:10', 'Oral presentation 3', '20 min', 'oral'],
-  ['17:30', 'Panel discussion', '30 min', 'panel'],
-  ['18:00', 'Awards & closing', '10 min'],
+  ['17:30', 'Panel discussion', '45 min', 'panel'],
+  ['18:15', 'Awards & closing', '10 min'],
 ];
 
 const LEGEND = [['talk', 'Invited talk'], ['oral', 'Contributed'], ['poster', 'Poster'], ['hl', 'Interactive'], ['panel', 'Panel']];
@@ -201,26 +201,29 @@ function Section({id, alt, kicker, title, sub, children}) {
   );
 }
 
-function Person({person, variant}) {
-  const face = person.image
-    ? <img src={`/2027/${person.image}.webp`} alt={person.name} loading="lazy" width="132" height="132" />
-    : <div className={styles.initials} role="img" aria-label={person.name}>{initials(person.name)}</div>;
-  const link = (el) => person.url
-    ? <a href={person.url} target="_blank" rel="noopener noreferrer" className={styles.personLink} aria-label={`${person.name} homepage`}>{el}</a>
-    : el;
+function Person({person}) {
+  const Row = person.url ? 'a' : 'div';
+  const link = person.url && {href: person.url, target: '_blank', rel: 'noopener noreferrer'};
   return (
-    <article className={clsx(styles.person, styles.reveal)}>
-      {link(face)}
-      <h3>{link(person.name)}</h3>
-      <p className={styles.aff}>{person.affiliation}{person.role && <> · {person.role}</>}</p>
-      <p className={clsx(styles.bio, variant === 'speaker' && styles.bioCenter)}>{person.bio}</p>
-    </article>
+    <li className={styles.reveal}>
+      <Row className={styles.person} {...link}>
+        {person.image
+          ? <img src={`/2027/${person.image}.webp`} alt="" loading="lazy" width="64" height="64" />
+          : <span className={styles.initials} aria-hidden="true">{initials(person.name)}</span>}
+        <h3>{person.name}</h3>
+        <span className={styles.aff}>{person.affiliation}</span>
+      </Row>
+    </li>
   );
+}
+
+function People({list}) {
+  return <ul className={styles.people}>{list.map(p => <Person key={p.name} person={p} />)}</ul>;
 }
 
 export default function CFP2027() {
   const root = useRef(null);
-  const [active, setActive] = useState('overview');
+  const [active, setActive] = useState('topics');
   const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
@@ -243,33 +246,7 @@ export default function CFP2027() {
       <Hero />
       <SectionNav active={active} />
 
-      <Section id="overview" kicker="Overview" title="The measurement gap">
-        <div className={styles.twoCol}>
-          <div className={styles.prose}>
-            <p>Modern agent deployments rarely consist of a single model. A coding assistant delegates to sub-agents for retrieval, editing, and verification; research prototypes organize dozens of agents into societies that negotiate and trade; and most real systems keep humans in the loop. How well these pieces work together decides how well the system works.</p>
-            <p>Our evaluation tools have not kept up. Standard benchmarks score one model on one task and say little about coordination overhead, specialization, communication efficiency, or whether adding another agent helps at all. Failure analyses of multi-agent systems point the same way: recurring problems in specification, coordination, and verification are not surfaced by task-level scores.</p>
-            <p>The first two WMAC editions asked <em>how to make LLM-based agents collaborate</em>. In their discussion sessions, one question kept coming back and stayed open: <strong>how do we know a group of agents is actually working well together?</strong> This edition takes that question as its topic.</p>
-          </div>
-          <aside className={styles.questions}>
-            <h3>Three questions we want to make progress on</h3>
-            <ol>
-              <li><span>1</span><p><b>What</b> is worth measuring in a multi-agent or sub-agent system, beyond end-task success?</p></li>
-              <li><span>2</span><p><b>How</b> can it be measured reproducibly and comparably across systems?</p></li>
-              <li><span>3</span><p><b>When</b> do collectives outperform individuals, and when do they merely add cost?</p></li>
-            </ol>
-          </aside>
-        </div>
-        <div className={styles.disciplines}>
-          {['Machine learning', 'Multi-agent systems', 'Reinforcement learning', 'Economics', 'Cognitive science'].map(d => <span key={d}>{d}</span>)}
-        </div>
-        <div className={styles.newGrid}>
-          <div className={styles.newItem}><span>New this year</span><h3>Measurement as the theme</h3><p>The first two editions asked how to make agents collaborate. This one asks how to tell whether they do.</p></div>
-          <div className={styles.newItem}><span>New this year</span><h3>Breakout discussions</h3><p>Small groups around posted questions, added because past open-discussion sessions overflowed.</p></div>
-          <div className={styles.newItem}><span>Returning</span><h3>Live industry demos &amp; panel</h3><p>Deployed multi-agent systems shown live, plus the panel that drew the liveliest exchanges in both prior editions.</p></div>
-        </div>
-      </Section>
-
-      <Section id="topics" alt kicker="Call for papers" title="Topics of interest" sub="Submissions on the following topics are welcome, but not limited to them.">
+      <Section id="topics" kicker="Call for papers" title="Topics of interest" sub="Submissions on the following topics are welcome, but not limited to them.">
         <div className={styles.cards}>
           {TOPICS.map(([ico, h, p]) => (
             <article key={h} className={clsx(styles.card, styles.reveal)}><div className={styles.ico}>{ico}</div><h3>{h}</h3><p>{p}</p></article>
@@ -277,12 +254,17 @@ export default function CFP2027() {
         </div>
       </Section>
 
-      <Section id="speakers" kicker="Invited speakers & panelists"
-        title={<>Invited participants <small className={styles.tag}>Tentative</small></>}
-        sub={<><b>This list is tentative</b> and pending final confirmation of availability. Four will give invited talks. The rest join the panel and help moderate the breakout discussions. Talk assignments will be announced later.</>}>
-        <div className={clsx(styles.people, styles.speakers)}>
-          {people.speakers.map(p => <Person key={p.name} person={p} variant="speaker" />)}
-        </div>
+      <Section id="overview" alt title="The measurement gap">
+        <p className={styles.sub}>AI systems are increasingly teams of agents, yet most benchmarks score one model on one task. WMAC 2027 asks: <strong>how do we know a group of agents is working well together?</strong></p>
+        <ol className={styles.questions}>
+          <li><b>What</b> should we measure beyond task success?</li>
+          <li><b>How</b> can we measure it reproducibly across systems?</li>
+          <li><b>When</b> do collectives outperform individuals?</li>
+        </ol>
+      </Section>
+
+      <Section id="speakers" title={<>Invited participants <small className={styles.tag}>Tentative</small></>}>
+        <People list={people.speakers} />
       </Section>
 
       <Section id="schedule" alt kicker="Program" title="Proposed schedule" sub="A full day built for interaction. The final agenda will be aligned with the AAAI-27 conference timetable.">
@@ -331,10 +313,8 @@ export default function CFP2027() {
         </div>
       </Section>
 
-      <Section id="organizers" kicker="Team" title="Organizers" sub="Four of the five organizers ran previous WMAC editions. Shu chaired both, Geramifard and Marin co-organized both, and Zhang co-chaired 2026.">
-        <div className={clsx(styles.people, styles.orgs)}>
-          {people.organizers.map(p => <Person key={p.name} person={p} />)}
-        </div>
+      <Section id="organizers" title="Organizers">
+        <People list={people.organizers} />
       </Section>
 
       <Section id="series" alt kicker="The series" title="Third edition of WMAC" sub="The Workshop on Multi-Agent Collaboration at AAAI has drawn a growing community since 2025.">
