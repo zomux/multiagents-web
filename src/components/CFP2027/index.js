@@ -45,12 +45,12 @@ const DEMOS = [
 ];
 
 /* [start, title, minutes, kind, detail]. The detail is the speaker's name for a
-   talk (Aaron Courville can only do mornings), the icon for a break, the paper ids
-   for the 15-minute spotlights, and a short description otherwise. Talk order is a placeholder until it is decided. */
+   talk (Aaron Courville can only do mornings), the icon for a break, OpenReview paper ids
+   once the talks are picked (shown in 15-minute steps), and a short description otherwise. Talk order is a placeholder until it is decided. */
 const SCHEDULE = [
   ['08:30', 'Opening remarks', 5, '', 'Organizers'],
   ['08:35', 'Invited talk 1', 45, 'talk', 'Aaron Courville'],
-  ['09:20', 'Spotlight talks', 30, 'oral', ['OiOgjjXlJK', 'jKYIyfaiIg']],
+  ['09:20', 'Spotlight talks', 30, 'oral', 'Two 15-minute talks. Papers to be announced.'],
   ['09:50', 'Coffee break', 20, 'brk', 'coffee'],
   ['10:10', 'Invited talk 2', 45, 'talk', 'Zhijing Jin'],
   ['10:55', 'Lightning talks', 40, 'oral', 'Eight 5-minute talks. Papers to be announced.'],
