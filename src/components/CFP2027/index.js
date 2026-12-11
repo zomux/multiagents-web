@@ -49,26 +49,24 @@ const TOPICS = [
 ];
 
 /* [start, title, minutes, kind, detail]. The detail is the speaker's name for a
-   talk (Aaron Courville can only do mornings), the icon for a break, and a short
-   description otherwise. Talk order is a placeholder until it is decided. */
+   talk (Aaron Courville can only do mornings), the icon for a break, the paper ids
+   for the 12-minute spotlights, and a short description otherwise. Talk order is a placeholder until it is decided. */
 const SCHEDULE = [
   ['08:30', 'Opening remarks', 5, '', 'Organizers'],
   ['08:35', 'Invited talk 1', 45, 'talk', 'Aaron Courville'],
-  ['09:20', 'Oral session 1', 45, 'oral'],
-  ['10:05', 'Coffee break', 20, 'brk', 'coffee'],
-  ['10:25', 'Invited talk 2', 45, 'talk', 'Zhijing Jin'],
-  ['11:10', 'Lightning talks', 15, 'oral'],
-  ['11:25', 'Poster session', 60, 'poster'],
-  ['12:25', 'Lunch break', 65, 'brk', 'lunch'],
-  ['13:30', 'Breakout discussions', 45, 'hl', 'Small groups around posted questions: what to measure, how to compare systems, how to evaluate human–agent teams. Each group reports back.'],
-  ['14:15', 'Industry demo session', 45, 'hl', 'Live walkthroughs of deployed multi-agent systems, with questions mid-demo.'],
-  ['15:00', 'Coffee break', 20, 'brk', 'coffee'],
-  ['15:20', 'Invited talk 3', 45, 'talk', 'Joel Z. Leibo'],
-  ['16:05', 'Oral session 2', 45, 'oral'],
-  ['16:50', 'Invited talk 4', 45, 'talk', 'Bo An'],
-  ['17:35', 'Oral session 3', 45, 'oral'],
-  ['18:20', 'Panel discussion', 30, 'panel'],
-  ['18:50', 'Awards & closing', 10, '', 'Organizers'],
+  ['09:20', 'Spotlight talks', 25, 'oral', ['OiOgjjXlJK', 'jKYIyfaiIg']],
+  ['09:45', 'Coffee break', 20, 'brk', 'coffee'],
+  ['10:05', 'Invited talk 2', 45, 'talk', 'Zhijing Jin'],
+  ['10:50', 'Lightning talks', 40, 'oral', 'Eight 5-minute talks. Papers to be announced.'],
+  ['11:30', 'Poster session', 60, 'poster', '20 posters.'],
+  ['12:30', 'Lunch break', 90, 'brk', 'lunch'],
+  ['14:00', 'Breakout discussions', 45, 'hl', 'Small groups around posted questions: what to measure, how to compare systems, how to evaluate human–agent teams. Each group reports back.'],
+  ['14:45', 'Industry demo session', 45, 'hl', 'Live walkthroughs of deployed multi-agent systems, with questions mid-demo.'],
+  ['15:30', 'Coffee break', 20, 'brk', 'coffee'],
+  ['15:50', 'Invited talk 3', 45, 'talk', 'Joel Z. Leibo'],
+  ['16:35', 'Invited talk 4', 45, 'talk', 'Bo An'],
+  ['17:20', 'Panel discussion', 30, 'panel'],
+  ['17:50', 'Awards & closing', 10, '', 'Organizers'],
 ];
 
 /* Start time plus a length in minutes, as HH:MM. */
@@ -127,12 +125,17 @@ function SlotBody({start, name, kind, detail}) {
       </>
     );
   }
-  if (kind === 'oral' && name.startsWith('Oral')) {
+  if (Array.isArray(detail)) {
     return (
       <>
         <h3>{name}</h3>
         <ol className={styles.timed}>
-          {[0, 15, 30].map(m => <li key={m}><time>{endTime(start, m)}</time> Paper to be announced</li>)}
+          {detail.map((id, i) => (
+            <li key={id}>
+              <time>{endTime(start, i * 12)}</time>
+              <a href={`https://openreview.net/forum?id=${id}`} target="_blank" rel="noopener noreferrer">{papers.find(p => p.id === id).title}</a>
+            </li>
+          ))}
         </ol>
       </>
     );
