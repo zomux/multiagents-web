@@ -47,8 +47,11 @@ const TOPICS = [
   ['🚀', 'Applications', 'Case studies of collective performance, successful or not.'],
 ];
 
-/* Accepted industry demos, sharing one 45-minute session (no split set yet). `org` picks a logo from LOGOS when known. */
-const DEMOS = [{title: 'AgentCore Memory', org: 'Amazon Web Services'}, {title: 'MonopolyBench'}];
+/* Accepted industry demos, 20 minutes each with a 5-minute switch between. `org` picks a logo from LOGOS when known. */
+const DEMOS = [
+  {title: 'AgentCore Memory', presenter: 'Jiarong Jiang', org: 'Amazon Web Services'},
+  {title: 'MonopolyBench', presenter: 'Kushagra Bharti'},
+];
 
 /* [start, title, minutes, kind, detail]. The detail is the speaker's name for a
    talk (Aaron Courville can only do mornings), the icon for a break, the paper ids
@@ -131,9 +134,10 @@ function SlotBody({start, name, kind, detail}) {
       <>
         <h3>{name}</h3>
         <ol className={clsx(styles.timed, styles.demos)}>
-          {DEMOS.map(({title, org}) => (
+          {DEMOS.map(({title, presenter, org}, i) => (
             <li key={title}>
-              <span>{org && <img src={`/2027/${LOGOS[org][0]}`} alt={org} style={{height: LOGOS[org][1]}} loading="lazy" />}{title}</span>
+              <time>{endTime(start, i * 25)} – {endTime(start, i * 25 + 20)}</time>
+              <span>{org && <img src={`/2027/${LOGOS[org][0]}`} alt={org} style={{height: LOGOS[org][1]}} loading="lazy" />}<span>{title}<small>{presenter}</small></span></span>
             </li>
           ))}
         </ol>
