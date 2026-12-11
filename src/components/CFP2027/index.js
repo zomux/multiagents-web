@@ -106,7 +106,6 @@ function SlotBody({start, name, kind, detail}) {
         <div>
           <div className={styles.slotKind}>{name}</div>
           <h3>{p.name}</h3>
-          <Affiliation person={p} />
         </div>
       </div>
     );
@@ -185,7 +184,7 @@ const LOGOS = {
   'Microsoft': ['logos/microsoft.svg', 26],
   'Mila': ['logos/mila.svg', 28],
   'Nanyang Technological University': ['logos/ntu.png', 38],
-  'OpenAgents': ['logos/openagents.png', 32],
+  'OpenAgents': ['logos/openagents.png', 36],
   'Salesforce': ['salesforce.svg', 38],
   'Thomson Reuters Labs': ['logos/thomson-reuters.svg', 22],
   'Université de Montréal': ['logos/udem.svg', 19],
@@ -202,7 +201,7 @@ function Affiliation({person}) {
       {person.affiliation.split(' · ').map(name => {
         const logo = LOGOS[name];
         return logo
-          ? <img key={name} src={`/2027/${logo[0]}`} alt={name} title={name} style={{height: logo[1]}} loading="lazy" />
+          ? <span key={name} className={styles.logo} data-name={name} tabIndex={0}><img src={`/2027/${logo[0]}`} alt={name} style={{height: logo[1]}} loading="lazy" /></span>
           : <span key={name}>{name}</span>;
       })}
       {person.role && <span>{person.role}</span>}

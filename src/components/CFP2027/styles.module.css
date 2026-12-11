@@ -136,6 +136,14 @@
 .personLink:hover { color: var(--accent); }
 .affs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin: 6px 0; color: var(--accent); font-size: 14px; font-weight: 600; }
 .affs img { width: auto; max-width: 180px; object-fit: contain; }
+.logo { position: relative; display: inline-flex; }
+/* Institution name on hover, or on tap/keyboard focus. */
+.logo::after {
+  content: attr(data-name); position: absolute; z-index: 5; top: calc(100% + 6px); left: 0; padding: 3px 10px; border-radius: 8px;
+  background: var(--ink); color: var(--surface); font-size: 13px; font-weight: 500; white-space: nowrap;
+  opacity: 0; pointer-events: none; transition: opacity .12s;
+}
+.logo:hover::after, .logo:focus::after { opacity: 1; }
 :global([data-theme='dark']) .affs img { background: #fff; padding: 3px 6px; border-radius: 6px; box-sizing: content-box; }
 .bio { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.5; }
 
@@ -156,7 +164,7 @@
 .slot h3 { font-size: 19px; font-weight: 600; line-height: 1.3; }
 .slot p { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
 .slot p strong { color: var(--ink); font-weight: 600; }
-.slotTalk { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 16px; align-items: start; }
+.slotTalk { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 16px; align-items: center; }
 .avatar { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; object-position: center 20%; border: 2px solid var(--accent); margin-top: 3px; }
 .faces { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 .faces .avatar { width: 42px; height: 42px; margin: 0; }
