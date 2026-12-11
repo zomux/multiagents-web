@@ -4,9 +4,8 @@ import Head from '@docusaurus/Head';
 import clsx from 'clsx';
 import styles from './styles.module.css';
 import people from './people.json';
+import papers from './papers.json';
 
-const OPENREVIEW = 'https://openreview.net/group?id=AAAI.org/2027/Workshop/WMAC';
-const DEMO_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfoHAuv6psEZlBpTCQIXwheP4iQVBC9Z_FzYxemmRX5bIvXYQ/viewform';
 const DESCRIPTION = 'WMAC 2027: an AAAI-27 workshop on measuring collective intelligence in multi-agent and sub-agent systems. Montréal, February 23, 2027.';
 const EVENT_JSONLD = JSON.stringify({
   '@context': 'https://schema.org',
@@ -20,60 +19,209 @@ const EVENT_JSONLD = JSON.stringify({
 });
 
 const SECTIONS = [
-  ['overview', 'Overview'],
-  ['topics', 'Topics'],
   ['speakers', 'Speakers'],
   ['schedule', 'Schedule'],
+  ['organizers', 'Organizers'],
+  ['papers', 'Papers'],
+  ['series', 'Past editions'],
+  ['overview', 'Overview'],
+  ['topics', 'Topics'],
   ['dates', 'Dates'],
   ['submit', 'Submit'],
-  ['organizers', 'Organizers'],
-  ['series', 'Past editions'],
   ['sponsors', 'Sponsors'],
 ];
 
-const MILESTONES = [
-  ['Submissions due', 'November 20, 2026 · 23:59 AoE', '2026-11-20T23:59:00-12:00'],
-  ['Notifications', 'December 10, 2026', '2026-12-10T23:59:00-12:00'],
-  ['Workshop begins', 'February 23, 2027', '2027-02-23T08:30:00-05:00'],
-];
-
 const TOPICS = [
-  ['📏', 'Metrics & evaluation methodologies', 'New metrics for coordination quality, communication efficiency, specialization, and robustness in agent teams. Extending single-agent frameworks such as AgentBoard, and multi-agent arenas such as LLMArena, to measure collective behavior.'],
-  ['🧪', 'Benchmarks, environments & simulations', 'Controlled environments where collective behavior can be studied reproducibly, including negotiation and social settings, and benchmarks that score collaboration and competition directly.'],
-  ['∑', 'Foundations & theories', 'Formal definitions and scaling laws for collective intelligence, with connections to how it has been studied in biological and economic systems.'],
-  ['🌳', 'Hierarchical & sub-agent architectures', 'Measurement questions specific to planner–executor and manager–worker structures, where performance is attributable to no single component.'],
-  ['🤝', 'Human–agent collectives', 'Evaluation of mixed human–AI teams and collective decision making.'],
-  ['🚀', 'Applications', 'Case studies from software engineering, scientific discovery, robotics, healthcare, and economics where collective performance was measured, successfully or not.'],
+  ['📏', 'Metrics & evaluation methodologies', 'Coordination, communication efficiency, specialization, and robustness.'],
+  ['🧪', 'Benchmarks, environments & simulations', 'Reproducible tests of collaboration and competition.'],
+  ['∑', 'Foundations & theories', 'Definitions and scaling laws for collective intelligence.'],
+  ['🌳', 'Hierarchical & sub-agent architectures', 'Measuring planner–executor and manager–worker systems.'],
+  ['🤝', 'Human–agent collectives', 'Mixed human–AI teams and collective decisions.'],
+  ['🚀', 'Applications', 'Case studies of collective performance, successful or not.'],
 ];
 
+/* Accepted industry demos, 20 minutes each with a 5-minute switch between. `org` picks a logo from LOGOS when known. */
+const DEMOS = [
+  {title: 'AgentCore Memory', presenter: 'Jiarong Jiang', org: 'Amazon Web Services'},
+  {title: 'MonopolyBench', presenter: 'Kushagra Bharti'},
+];
+
+/* [start, title, minutes, kind, detail]. The detail is the speaker's name for a
+   talk (Aaron Courville can only do mornings), the icon for a break, the paper ids
+   for the 15-minute spotlights, and a short description otherwise. Talk order is a placeholder until it is decided. */
 const SCHEDULE = [
-  ['08:30', 'Opening remarks', '5 min'],
-  ['08:35', 'Invited talk 1', '45 min', 'talk'],
-  ['09:20', 'Oral presentation 1', '20 min', 'oral'],
-  ['09:40', 'Coffee break', '20 min', 'brk'],
-  ['10:00', 'Invited talk 2', '45 min', 'talk'],
-  ['10:45', 'Lightning talks', '15 min', 'oral'],
-  ['11:00', 'Poster session', '60 min', 'poster'],
-  ['12:00', 'Lunch break', '90 min', 'brk'],
-  ['13:30', 'Breakout discussions', '45 min', 'hl', 'Small groups around posted questions: what to measure, how to compare systems, how to evaluate human–agent teams. Each group reports back.'],
-  ['14:15', 'Industry demo session', '45 min', 'hl', 'Live walkthroughs of deployed multi-agent systems, with questions mid-demo.'],
-  ['15:00', 'Coffee break', '20 min', 'brk'],
-  ['15:20', 'Invited talk 3', '45 min', 'talk'],
-  ['16:05', 'Oral presentation 2', '20 min', 'oral'],
-  ['16:25', 'Invited talk 4', '45 min', 'talk'],
-  ['17:10', 'Oral presentation 3', '20 min', 'oral'],
-  ['17:30', 'Panel discussion', '30 min', 'panel'],
-  ['18:00', 'Awards & closing', '10 min'],
+  ['08:30', 'Opening remarks', 5, '', 'Organizers'],
+  ['08:35', 'Invited talk 1', 45, 'talk', 'Aaron Courville'],
+  ['09:20', 'Spotlight talks', 30, 'oral', ['OiOgjjXlJK', 'jKYIyfaiIg']],
+  ['09:50', 'Coffee break', 20, 'brk', 'coffee'],
+  ['10:10', 'Invited talk 2', 45, 'talk', 'Zhijing Jin'],
+  ['10:55', 'Lightning talks', 40, 'oral', 'Eight 5-minute talks. Papers to be announced.'],
+  ['11:35', 'Poster session', 60, 'poster', '20 posters.'],
+  ['12:35', 'Lunch break', 85, 'brk', 'lunch'],
+  ['14:00', 'Breakout discussions', 45, 'hl', 'Small groups around posted questions: what to measure, how to compare systems, how to evaluate human–agent teams. Each group reports back.'],
+  ['14:45', 'Industry demo session', 45, 'hl', DEMOS],
+  ['15:30', 'Coffee break', 20, 'brk', 'coffee'],
+  ['15:50', 'Invited talk 3', 45, 'talk', 'Joel Z. Leibo'],
+  ['16:35', 'Invited talk 4', 45, 'talk', 'Bo An'],
+  ['17:20', 'Panel discussion', 45, 'panel'],
+  ['18:05', 'Awards & closing', 10, '', 'Organizers'],
 ];
 
-const LEGEND = [['talk', 'Invited talk'], ['oral', 'Contributed'], ['poster', 'Poster'], ['hl', 'Interactive'], ['panel', 'Panel']];
+/* Start time plus a length in minutes, as HH:MM. */
+function endTime(start, minutes) {
+  const [h, m] = start.split(':').map(Number);
+  const t = h * 60 + m + minutes;
+  return [Math.floor(t / 60), t % 60].map(n => String(n).padStart(2, '0')).join(':');
+}
+
+/* The "HH:MM" it is now in Montréal on the workshop day, else null.
+   Add ?now=HH:MM to the address to preview it on any day. */
+function workshopClock() {
+  const preview = /[?&]now=(\d{2}:\d{2})\b/.exec(window.location.search);
+  if (preview) return preview[1];
+  const f = {};
+  new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Toronto', year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  }).formatToParts(new Date()).forEach(p => { f[p.type] = p.value; });
+  return `${f.year}-${f.month}-${f.day}` === '2027-02-23' ? `${f.hour}:${f.minute}` : null;
+}
+
+const ICONS = {
+  coffee: <path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 2.5v3M12.5 2.5v3" />,
+  lunch: <path d="M4 2.5v5a3 3 0 0 0 6 0v-5M7 2.5v19M19 14V2.5c-3 1.5-4 5-4 8.5v3zM19 14v7.5" />,
+};
+
+function Avatar({person}) {
+  return <img className={styles.avatar} src={`/2027/${person.image}.webp`} alt="" loading="lazy" width="60" height="60" />;
+}
+
+function SlotBody({start, name, kind, detail}) {
+  if (kind === 'talk') {
+    const p = people.speakers.find(x => x.name === detail);
+    return (
+      <div className={styles.slotTalk}>
+        <Avatar person={p} />
+        <div>
+          <div className={styles.slotKind}>{name}</div>
+          <h3>{p.name}</h3>
+        </div>
+      </div>
+    );
+  }
+  if (kind === 'brk') {
+    return <h3><svg className={styles.slotIcon} viewBox="0 0 24 24" aria-hidden="true">{ICONS[detail]}</svg>{name}</h3>;
+  }
+  if (kind === 'panel') {
+    const panel = people.speakers.filter(x => x.status === 'Confirmed');
+    return (
+      <>
+        <h3>{name}</h3>
+        <ul className={styles.faces}>{panel.map(x => <li key={x.name}><Avatar person={x} />{x.name}</li>)}</ul>
+      </>
+    );
+  }
+  if (detail === DEMOS) {
+    return (
+      <>
+        <h3>{name}</h3>
+        <ol className={clsx(styles.timed, styles.demos)}>
+          {DEMOS.map(({title, presenter, org}, i) => (
+            <li key={title}>
+              <time>{endTime(start, i * 25)} – {endTime(start, i * 25 + 20)}</time>
+              <span>{org && <img src={`/2027/${LOGOS[org][0]}`} alt={org} style={{height: LOGOS[org][1]}} loading="lazy" />}<span>{title}<small>{presenter}</small></span></span>
+            </li>
+          ))}
+        </ol>
+      </>
+    );
+  }
+  if (Array.isArray(detail)) {
+    return (
+      <>
+        <h3>{name}</h3>
+        <ol className={styles.timed}>
+          {detail.map((id, i) => (
+            <li key={id}>
+              <time>{endTime(start, i * 15)}</time>
+              <a href={`https://openreview.net/forum?id=${id}`} target="_blank" rel="noopener noreferrer">{papers.find(p => p.id === id).title}</a>
+            </li>
+          ))}
+        </ol>
+      </>
+    );
+  }
+  return <><h3>{name}</h3>{detail && <p>{detail}</p>}</>;
+}
+
+function Agenda() {
+  const [now, setNow] = useState(null);
+  useEffect(() => {
+    const tick = () => setNow(workshopClock());
+    tick();
+    const id = setInterval(tick, 30000);
+    return () => clearInterval(id);
+  }, []);
+  return (
+    <ol className={styles.agenda}>
+      {SCHEDULE.map(([start, name, dur, kind, detail]) => {
+        const end = endTime(start, dur);
+        const live = now && now >= start && now < end;
+        return (
+          <li key={start} className={clsx(styles.slot, kind && styles[kind], live && styles.isNow)}>
+            <div className={styles.slotTime}>{start} <span>– {end}</span>{live && <b className={styles.nowTag}>Now</b>}</div>
+            <div><SlotBody start={start} name={name} kind={kind} detail={detail} /></div>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
 
 const DATES = [
-  ['Oct 2, 2026', 'Call for participation'],
-  ['Nov 20, 2026', 'Paper submission deadline (23:59 AoE)', true],
-  ['Dec 10, 2026', 'Notification of acceptance'],
+  ['Oct 2, 2026', 'Call for participation', true],
+  ['Nov 20, 2026', 'Paper submission deadline', true],
+  ['Dec 10, 2026', 'Notification of acceptance', true],
   ['Feb 23, 2027', 'Workshop, Montréal'],
 ];
+
+/* Institution -> [file in static/2027, display height in px]. An institution that is
+   not listed shows its name instead. */
+const LOGOS = {
+  'Amazon Web Services': ['logos/aws.svg', 22],
+  'Apple': ['logos/apple.svg', 28],
+  'Columbia University': ['logos/columbia.svg', 28],
+  'EPFL': ['logos/epfl.svg', 32],
+  'Google DeepMind': ['logos/deepmind.png', 28],
+  "King's College London": ['logos/kcl.svg', 34],
+  'LinkedIn': ['logos/linkedin.svg', 28],
+  'Microsoft': ['logos/microsoft.svg', 26],
+  'Mila': ['logos/mila.svg', 28],
+  'Nanyang Technological University': ['logos/ntu.png', 38],
+  'OpenAgents': ['logos/openagents.png', 36],
+  'Salesforce': ['salesforce.svg', 38],
+  'Thomson Reuters Labs': ['logos/thomson-reuters.svg', 22],
+  'Université de Montréal': ['logos/udem.svg', 19],
+  'University of British Columbia': ['logos/ubc.svg', 32],
+  'University of Toronto': ['logos/toronto.png', 48],
+  'Vector Institute': ['logos/vector.png', 48],
+  'University of Washington': ['logos/uw.svg', 28],
+  'University of Waterloo': ['logos/waterloo.png', 40],
+};
+
+function Affiliation({person}) {
+  return (
+    <div className={styles.affs}>
+      {person.affiliation.split(' · ').map(name => {
+        const logo = LOGOS[name];
+        return logo
+          ? <img key={name} src={`/2027/${logo[0]}`} alt={name} style={{height: logo[1]}} loading="lazy" />
+          : <span key={name}>{name}</span>;
+      })}
+      {person.role && <span>{person.role}</span>}
+    </div>
+  );
+}
 
 function initials(name) {
   return name.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
@@ -122,28 +270,25 @@ function useNetworkCanvas(ref) {
   }, [ref]);
 }
 
+/* The workshop opens at 08:30 in Montréal (EST) on the workshop day. */
+const WORKSHOP_START = Date.parse('2027-02-23T08:30:00-05:00');
+
 function Countdown() {
-  const [state, setState] = useState(null);
+  const [ms, setMs] = useState(null);
   useEffect(() => {
-    const tick = () => {
-      const now = Date.now();
-      const m = MILESTONES.find(x => new Date(x[2]) > now);
-      if (!m) { setState({done: true}); return; }
-      const ms = new Date(m[2]) - now;
-      setState({label: m[0], date: m[1], d: Math.floor(ms / 864e5), h: Math.floor(ms / 36e5) % 24, m: Math.floor(ms / 6e4) % 60});
-    };
+    const tick = () => setMs(WORKSHOP_START - Date.now());
     tick();
     const id = setInterval(tick, 30000);
     return () => clearInterval(id);
   }, []);
-  if (state && state.done) return null;
-  const s = state || {label: 'Submissions due', date: 'November 20, 2026 · 23:59 AoE', d: '–', h: '–', m: '–'};
+  if (ms !== null && ms <= 0) return null;
+  const units = [['days', Math.floor(ms / 864e5)], ['hours', Math.floor(ms / 36e5) % 24], ['min', Math.floor(ms / 6e4) % 60]];
   return (
     <div className={styles.countdownWrap}>
-      <div className={styles.countdown} aria-live="polite">
-        <div><span>{s.label}</span><b>{s.date}</b></div>
+      <div className={styles.countdown}>
+        <div><span>Workshop</span><b>February 23, 2027</b></div>
         <div className={styles.cdUnits}>
-          <p><b>{s.d}</b>days</p><p><b>{s.h}</b>hours</p><p><b>{s.m}</b>min</p>
+          {units.map(([unit, n]) => <p key={unit}><b>{ms === null ? '–' : n}</b>{unit}</p>)}
         </div>
       </div>
     </div>
@@ -164,10 +309,6 @@ function Hero() {
             <li><svg viewBox="0 0 24 24"><path d="M7 2v3M17 2v3M3 9h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>Tuesday, February 23, 2027 <small>(one-day workshop)</small></li>
             <li><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Montréal, Canada · co-located with AAAI-27</li>
           </ul>
-          <div className={styles.cta}>
-            <Link className={clsx(styles.btn, styles.primary)} href={OPENREVIEW}>Submit on OpenReview <span aria-hidden="true">↗</span></Link>
-            <a className={clsx(styles.btn, styles.ghost)} href="#dates">Important dates</a>
-          </div>
         </div>
       </div>
       <span className={styles.credit}>Palais des congrès de Montréal · AAAI-27 venue</span>
@@ -188,9 +329,9 @@ function SectionNav({active}) {
   );
 }
 
-function Section({id, alt, kicker, title, sub, children}) {
+function Section({id, alt, label, kicker, title, sub, children}) {
   return (
-    <section id={id} className={clsx(styles.section, alt && styles.alt)}>
+    <section id={id} aria-label={label} className={clsx(styles.section, alt && styles.alt)}>
       <div className={styles.wrap}>
         {kicker && <p className={styles.kicker}>{kicker}</p>}
         {title && <h2 className={styles.h2}>{title}</h2>}
@@ -201,26 +342,25 @@ function Section({id, alt, kicker, title, sub, children}) {
   );
 }
 
-function Person({person, variant}) {
+function Person({person}) {
   const face = person.image
-    ? <img src={`/2027/${person.image}.webp`} alt={person.name} loading="lazy" width="132" height="132" />
-    : <div className={styles.initials} role="img" aria-label={person.name}>{initials(person.name)}</div>;
-  const link = (el) => person.url
-    ? <a href={person.url} target="_blank" rel="noopener noreferrer" className={styles.personLink} aria-label={`${person.name} homepage`}>{el}</a>
-    : el;
+    ? <img src={`/2027/${person.image}.webp`} alt="" loading="lazy" width="112" height="112" />
+    : <div className={styles.initials} aria-hidden="true">{initials(person.name)}</div>;
   return (
-    <article className={clsx(styles.person, styles.reveal)}>
-      {link(face)}
-      <h3>{link(person.name)}</h3>
-      <p className={styles.aff}>{person.affiliation}{person.role && <> · {person.role}</>}</p>
-      <p className={clsx(styles.bio, variant === 'speaker' && styles.bioCenter)}>{person.bio}</p>
+    <article className={styles.person}>
+      {face}
+      <div>
+        <h3>{person.url ? <a href={person.url} target="_blank" rel="noopener noreferrer" className={styles.personLink}>{person.name}</a> : person.name}</h3>
+        <Affiliation person={person} />
+        {person.bio && <p className={styles.bio}>{person.bio}</p>}
+      </div>
     </article>
   );
 }
 
 export default function CFP2027() {
   const root = useRef(null);
-  const [active, setActive] = useState('overview');
+  const [active, setActive] = useState('speakers');
   const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
@@ -243,33 +383,56 @@ export default function CFP2027() {
       <Hero />
       <SectionNav active={active} />
 
-      <Section id="overview" kicker="Overview" title="The measurement gap">
-        <div className={styles.twoCol}>
-          <div className={styles.prose}>
-            <p>Modern agent deployments rarely consist of a single model. A coding assistant delegates to sub-agents for retrieval, editing, and verification; research prototypes organize dozens of agents into societies that negotiate and trade; and most real systems keep humans in the loop. How well these pieces work together decides how well the system works.</p>
-            <p>Our evaluation tools have not kept up. Standard benchmarks score one model on one task and say little about coordination overhead, specialization, communication efficiency, or whether adding another agent helps at all. Failure analyses of multi-agent systems point the same way: recurring problems in specification, coordination, and verification are not surfaced by task-level scores.</p>
-            <p>The first two WMAC editions asked <em>how to make LLM-based agents collaborate</em>. In their discussion sessions, one question kept coming back and stayed open: <strong>how do we know a group of agents is actually working well together?</strong> This edition takes that question as its topic.</p>
-          </div>
-          <aside className={styles.questions}>
-            <h3>Three questions we want to make progress on</h3>
-            <ol>
-              <li><span>1</span><p><b>What</b> is worth measuring in a multi-agent or sub-agent system, beyond end-task success?</p></li>
-              <li><span>2</span><p><b>How</b> can it be measured reproducibly and comparably across systems?</p></li>
-              <li><span>3</span><p><b>When</b> do collectives outperform individuals, and when do they merely add cost?</p></li>
-            </ol>
-          </aside>
-        </div>
-        <div className={styles.disciplines}>
-          {['Machine learning', 'Multi-agent systems', 'Reinforcement learning', 'Economics', 'Cognitive science'].map(d => <span key={d}>{d}</span>)}
-        </div>
-        <div className={styles.newGrid}>
-          <div className={styles.newItem}><span>New this year</span><h3>Measurement as the theme</h3><p>The first two editions asked how to make agents collaborate. This one asks how to tell whether they do.</p></div>
-          <div className={styles.newItem}><span>New this year</span><h3>Breakout discussions</h3><p>Small groups around posted questions, added because past open-discussion sessions overflowed.</p></div>
-          <div className={styles.newItem}><span>Returning</span><h3>Live industry demos &amp; panel</h3><p>Deployed multi-agent systems shown live, plus the panel that drew the liveliest exchanges in both prior editions.</p></div>
+      <Section id="speakers" title={<>Invited Participants <small className={styles.tag}>(Tentative)</small></>}>
+        <div className={styles.people}>
+          {people.speakers.map(({role, ...p}) => <Person key={p.name} person={p} />)}
         </div>
       </Section>
 
-      <Section id="topics" alt kicker="Call for papers" title="Topics of interest" sub="Submissions on the following topics are welcome, but not limited to them.">
+      <Section id="schedule" alt label="Schedule">
+        <Agenda />
+      </Section>
+
+      <Section id="organizers" title="Organizers">
+        <div className={styles.people}>
+          {people.organizers.map(({bio, ...p}) => <Person key={p.name} person={p} />)}
+        </div>
+      </Section>
+
+      <Section id="papers" alt title="Accepted papers">
+        <ol className={styles.papers}>
+          {papers.map((p, i) => (
+            <li key={p.id}>
+              <span>{i + 1}</span>
+              <a href={`https://openreview.net/forum?id=${p.id}`} target="_blank" rel="noopener noreferrer">{p.title}</a>
+              <p>{p.authors}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <Section id="series" title="Third edition of WMAC">
+        <div className={styles.editions}>
+          <Link className={clsx(styles.ed, styles.reveal)} to="/2025-agenda/"><span>AAAI-25 · Workshop · Philadelphia</span><h3>WMAC 2025</h3><div className={styles.nums}><p><b>33</b>submissions</p><p><b>178</b>registered</p></div></Link>
+          <Link className={clsx(styles.ed, styles.reveal)} to="/2026/"><span>AAAI-26 · Bridge Program · Singapore</span><h3>WMAC 2026</h3><div className={styles.nums}><p><b>42</b>submissions</p><p><b>360</b>registered</p></div></Link>
+          <div className={clsx(styles.ed, styles.now, styles.reveal)}><span>AAAI-27 · Workshop · Montréal</span><h3>WMAC 2027</h3><div className={styles.nums}><p><b>124</b>submissions</p><p><b>&nbsp;</b>registered</p></div></div>
+        </div>
+      </Section>
+
+      <Section id="overview" alt title="Overview: The Measurement Gap">
+        <div className={styles.twoCol}>
+          <p>Real systems now run on teams of agents, often with people in the loop. Standard benchmarks still score one model on one task, so they miss coordination cost, specialization, and whether adding an agent helps at all. WMAC 2027 asks: <strong>how do we know a group of agents is working well together?</strong></p>
+          <aside className={styles.questions}>
+            <ol>
+              <li><span>1</span><p><b>What</b> should we measure beyond task success?</p></li>
+              <li><span>2</span><p><b>How</b> can we measure it reproducibly?</p></li>
+              <li><span>3</span><p><b>When</b> do collectives beat individuals?</p></li>
+            </ol>
+          </aside>
+        </div>
+      </Section>
+
+      <Section id="topics" title="Topics of interest">
         <div className={styles.cards}>
           {TOPICS.map(([ico, h, p]) => (
             <article key={h} className={clsx(styles.card, styles.reveal)}><div className={styles.ico}>{ico}</div><h3>{h}</h3><p>{p}</p></article>
@@ -277,75 +440,24 @@ export default function CFP2027() {
         </div>
       </Section>
 
-      <Section id="speakers" kicker="Invited speakers & panelists"
-        title={<>Invited participants <small className={styles.tag}>Tentative</small></>}
-        sub={<><b>This list is tentative</b> and pending final confirmation of availability. Four will give invited talks. The rest join the panel and help moderate the breakout discussions. Talk assignments will be announced later.</>}>
-        <div className={clsx(styles.people, styles.speakers)}>
-          {people.speakers.map(p => <Person key={p.name} person={p} variant="speaker" />)}
+      <Section id="dates" alt title="Important dates">
+        <div className={styles.dates}>
+          {DATES.map(([d, label, done]) => (
+            <div key={d} className={clsx(styles.date, done && styles.done)}><b>{d}</b><span>{label}</span></div>
+          ))}
         </div>
       </Section>
 
-      <Section id="schedule" alt kicker="Program" title="Proposed schedule" sub="A full day built for interaction. The final agenda will be aligned with the AAAI-27 conference timetable.">
-        <div className={styles.timeline}>
-          {SCHEDULE.map(([t, name, dur, kind, desc]) => (
-            <div key={t} className={clsx(styles.slot, kind && styles[kind])}>
-              <time>{t}</time>
-              <div><b>{name}</b><span>{dur}</span>{desc && <p>{desc}</p>}</div>
-            </div>
-          ))}
-        </div>
-        <ul className={styles.legend}>
-          {LEGEND.map(([k, label]) => <li key={k} className={styles[k]}>{label}</li>)}
+      <Section id="submit" title="Submission guidelines">
+        <ul className={styles.checks}>
+          <li><b>Format:</b> the <Link href="https://aaai.org/authorkit27/">AAAI-27 Author Kit</Link>, anonymized, with double-blind review on OpenReview.</li>
+          <li><b>Full papers:</b> up to 8 pages. <b>Short, demo, and position papers:</b> up to 4. References and appendices don't count.</li>
+          <li><b>Non-archival:</b> you can still publish elsewhere.</li>
+          <li><b>Best Student Paper Award</b> for master's and PhD students.</li>
         </ul>
       </Section>
 
-      <Section id="dates" kicker="Timeline" title="Important dates">
-        <div className={styles.dates}>
-          {DATES.map(([d, label, key]) => (
-            <div key={d} className={clsx(styles.date, styles.reveal, key && styles.key)}><b>{d}</b><span>{label}</span></div>
-          ))}
-        </div>
-        <p className={styles.note}>Dates follow the schedule set by the AAAI-27 workshop chairs and may change.</p>
-      </Section>
-
-      <Section id="submit" alt kicker="Submission" title="Submission guidelines">
-        <div className={styles.twoCol}>
-          <div className={styles.tracks}>
-            <div className={styles.track}><h3>Full papers</h3><p className={styles.big}>up to 8 pages</p><p>Original research on measuring collective intelligence in agentic systems.</p></div>
-            <div className={styles.track}><h3>Short, demo &amp; position papers</h3><p className={styles.big}>up to 4 pages</p><p>Early results, system demos, case studies, and position statements.</p></div>
-            <p className={styles.note}>Page counts exclude references and appendices. All papers use the AAAI-27 format.</p>
-          </div>
-          <ul className={styles.checks}>
-            <li><b>Format: AAAI-27.</b> Use the official <Link href="https://aaai.org/authorkit27/">AAAI-27 Author Kit</Link>, anonymized for review.</li>
-            <li><b>Page limits cover the main text only.</b> References and appendices do not count and are unlimited. Reviewers are not required to read the appendix, so the main paper should stand on its own.</li>
-            <li><b>Non-archival.</b> Presenting here does not prevent publishing elsewhere.</li>
-            <li><b>Double-blind review</b> on OpenReview, with three reviews per paper.</li>
-            <li><b>Best Student Paper Award</b> for master's and PhD students.</li>
-            <li>Expected: 40–50 submissions, roughly 15–20 accepted. Three oral talks, the rest posters, each with a short lightning pitch.</li>
-            <li><b>Industry demos.</b> Teams with deployed multi-agent systems can <Link href={DEMO_FORM}>apply for a live demo slot</Link> by November 30. Presenters must attend in person and should prepare a recorded fallback.</li>
-          </ul>
-        </div>
-        <div className={clsx(styles.cta, styles.center)}>
-          <Link className={clsx(styles.btn, styles.primary)} href={OPENREVIEW}>Submit your paper on OpenReview <span aria-hidden="true">↗</span></Link>
-          <Link className={styles.btn} href={DEMO_FORM}>Apply for an industry demo <span aria-hidden="true">↗</span></Link>
-        </div>
-      </Section>
-
-      <Section id="organizers" kicker="Team" title="Organizers" sub="Four of the five organizers ran previous WMAC editions. Shu chaired both, Geramifard and Marin co-organized both, and Zhang co-chaired 2026.">
-        <div className={clsx(styles.people, styles.orgs)}>
-          {people.organizers.map(p => <Person key={p.name} person={p} />)}
-        </div>
-      </Section>
-
-      <Section id="series" alt kicker="The series" title="Third edition of WMAC" sub="The Workshop on Multi-Agent Collaboration at AAAI has drawn a growing community since 2025.">
-        <div className={styles.editions}>
-          <Link className={clsx(styles.ed, styles.reveal)} to="/2025-agenda/"><span>AAAI-25 · Workshop · Philadelphia</span><h3>WMAC 2025</h3><div className={styles.nums}><p><b>33</b>submissions</p><p><b>178</b>registered</p></div></Link>
-          <Link className={clsx(styles.ed, styles.reveal)} to="/2026/"><span>AAAI-26 · Bridge Program · Singapore</span><h3>WMAC 2026</h3><div className={styles.nums}><p><b>42</b>submissions</p><p><b>360</b>registered</p></div></Link>
-          <div className={clsx(styles.ed, styles.now, styles.reveal)}><span>AAAI-27 · Workshop · Montréal</span><h3>WMAC 2027</h3><div className={styles.nums}><p><b>40–50</b>expected submissions</p></div></div>
-        </div>
-      </Section>
-
-      <Section id="sponsors" kicker="Support" title="Sponsors" sub="We thank our sponsors for supporting WMAC 2027.">
+      <Section id="sponsors" alt title="Sponsors">
         <div className={styles.sponsors}>
           <a className={styles.sponsor} href="https://www.salesforce.com/" target="_blank" rel="noopener noreferrer">
             <img src="/2027/salesforce.svg" alt="Salesforce" width="160" height="112" />

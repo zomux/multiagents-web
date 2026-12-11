@@ -15,3 +15,7 @@
 - `kate_larson.webp`: Portrait from Kate Larson's University of Waterloo Cheriton School of Computer Science profile (https://cs.uwaterloo.ca/about/people/klarson), added November 26, 2026. Copyright remains with the owner. Square head crop, resized and converted to WebP.
 - `kevin_leyton_brown.webp`: Portrait from Kevin Leyton-Brown's UBC homepage (https://www.cs.ubc.ca/~kevinlb/), added November 27, 2026. Photo by Martin Dee Photography (per image metadata); copyright remains with the owner. Square head crop, resized and converted to WebP.
 - `salesforce.svg`: Salesforce logo (sponsor), from Wikimedia Commons "Salesforce.com_logo.svg"; trademark of Salesforce, Inc.
+
+## Institution logos (`logos/`)
+
+Trademarks of their owners, used to identify affiliations. Wikimedia Commons: Amazon Web Services, Apple, Columbia, EPFL, King's College London, LinkedIn, Microsoft, Thomson Reuters, UBC, Université de Montréal, University of Washington, University of Waterloo. Official websites: Mila, NTU. Supplied by the organizers: Google DeepMind, OpenAgents, University of Toronto, Vector Institute.
