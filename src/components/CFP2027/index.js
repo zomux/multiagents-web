@@ -47,24 +47,31 @@ const TOPICS = [
 ];
 
 const SCHEDULE = [
-  ['08:30', 'Opening remarks', '5 min'],
-  ['08:35', 'Invited talk 1', '45 min', 'talk'],
-  ['09:20', 'Oral presentation 1', '20 min', 'oral'],
-  ['09:40', 'Coffee break', '20 min', 'brk'],
-  ['10:00', 'Invited talk 2', '45 min', 'talk'],
-  ['10:45', 'Lightning talks', '15 min', 'oral'],
-  ['11:00', 'Poster session', '60 min', 'poster'],
-  ['12:00', 'Lunch break', '90 min', 'brk'],
-  ['13:30', 'Breakout discussions', '45 min', 'hl', 'Small groups around posted questions: what to measure, how to compare systems, how to evaluate human–agent teams. Each group reports back.'],
-  ['14:15', 'Industry demo session', '45 min', 'hl', 'Live walkthroughs of deployed multi-agent systems, with questions mid-demo.'],
-  ['15:00', 'Coffee break', '20 min', 'brk'],
-  ['15:20', 'Invited talk 3', '45 min', 'talk'],
-  ['16:05', 'Oral presentation 2', '20 min', 'oral'],
-  ['16:25', 'Invited talk 4', '45 min', 'talk'],
-  ['17:10', 'Oral presentation 3', '20 min', 'oral'],
-  ['17:30', 'Panel discussion', '30 min', 'panel'],
-  ['18:00', 'Awards & closing', '10 min'],
+  ['08:30', 'Opening remarks', 5],
+  ['08:35', 'Invited talk 1', 45, 'talk', 'Speaker to be announced'],
+  ['09:20', 'Oral presentation 1', 20, 'oral'],
+  ['09:40', 'Coffee break', 20, 'brk'],
+  ['10:00', 'Invited talk 2', 45, 'talk', 'Speaker to be announced'],
+  ['10:45', 'Lightning talks', 15, 'oral'],
+  ['11:00', 'Poster session', 60, 'poster'],
+  ['12:00', 'Lunch break', 90, 'brk'],
+  ['13:30', 'Breakout discussions', 45, 'hl', 'Small groups around posted questions: what to measure, how to compare systems, how to evaluate human–agent teams. Each group reports back.'],
+  ['14:15', 'Industry demo session', 45, 'hl', 'Live walkthroughs of deployed multi-agent systems, with questions mid-demo.'],
+  ['15:00', 'Coffee break', 20, 'brk'],
+  ['15:20', 'Invited talk 3', 45, 'talk', 'Speaker to be announced'],
+  ['16:05', 'Oral presentation 2', 20, 'oral'],
+  ['16:25', 'Invited talk 4', 45, 'talk', 'Speaker to be announced'],
+  ['17:10', 'Oral presentation 3', 20, 'oral'],
+  ['17:30', 'Panel discussion', 30, 'panel'],
+  ['18:00', 'Awards & closing', 10],
 ];
+
+/* Start time plus a length in minutes, as HH:MM. */
+function endTime(start, minutes) {
+  const [h, m] = start.split(':').map(Number);
+  const t = h * 60 + m + minutes;
+  return [Math.floor(t / 60), t % 60].map(n => String(n).padStart(2, '0')).join(':');
+}
 
 const LEGEND = [['talk', 'Invited talk'], ['oral', 'Contributed'], ['poster', 'Poster'], ['hl', 'Interactive'], ['panel', 'Panel']];
 
@@ -286,14 +293,22 @@ export default function CFP2027() {
       </Section>
 
       <Section id="schedule" alt kicker="Program" title="Proposed schedule" sub="A full day built for interaction. The final agenda will be aligned with the AAAI-27 conference timetable.">
-        <div className={styles.timeline}>
-          {SCHEDULE.map(([t, name, dur, kind, desc]) => (
-            <div key={t} className={clsx(styles.slot, kind && styles[kind])}>
-              <time>{t}</time>
-              <div><b>{name}</b><span>{dur}</span>{desc && <p>{desc}</p>}</div>
-            </div>
+        <svg className={styles.divider} viewBox="0 0 170 22" aria-hidden="true">
+          <circle cx="85" cy="11" r="7" /><circle cx="85" cy="11" r="2.6" />
+          <path d="M20 11H70M100 11H150" strokeDasharray="1 8" /><path d="M20 7V15M150 7V15" />
+        </svg>
+        <p className={styles.agendaDate}>Tuesday, February 23, 2027 · Montréal time (EST)</p>
+        <ol className={styles.agenda}>
+          {SCHEDULE.map(([start, name, dur, kind, desc]) => (
+            <li key={start} className={clsx(styles.slot, kind && styles[kind])}>
+              <div className={styles.slotTime}>{start} <span>– {endTime(start, dur)}</span></div>
+              <div>
+                <h3>{name}</h3>
+                {desc && <p>{desc}</p>}
+              </div>
+            </li>
           ))}
-        </div>
+        </ol>
         <ul className={styles.legend}>
           {LEGEND.map(([k, label]) => <li key={k} className={styles[k]}>{label}</li>)}
         </ul>

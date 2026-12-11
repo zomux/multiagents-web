@@ -158,19 +158,35 @@
 .bioCenter { text-align: center; }
 
 /* ---------- schedule ---------- */
-.timeline { display: grid; gap: 8px; max-width: 820px; }
-.slot { display: flex; gap: 20px; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: 12px; padding: 12px 18px; }
-.slot time { font: 600 15px var(--font-display); min-width: 52px; color: var(--muted); padding-top: 1px; }
-.slot b { font-weight: 600; }
-.slot span { margin-left: 10px; color: var(--muted); font-size: 13px; }
-.slot p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
-.slot.talk { border-left-color: var(--blue); }
-.slot.oral { border-left-color: var(--teal); }
-.slot.poster { border-left-color: var(--green); }
-.slot.hl { border-left-color: var(--gold); background: color-mix(in srgb, var(--gold) 9%, var(--surface)); }
-.slot.panel { border-left-color: var(--purple); }
-.slot.brk { opacity: .65; background: transparent; }
-.legend { list-style: none; display: flex; flex-wrap: wrap; gap: 16px; padding: 0; margin: 22px 0 0; font-size: 13px; color: var(--muted); }
+.section[id='schedule'] { text-align: center; }
+.section[id='schedule'] .sub { margin-inline: auto; }
+.divider { display: block; width: 170px; margin: -14px auto 18px; fill: none; stroke: var(--line); stroke-width: 2.2; stroke-linecap: round; }
+.divider circle { stroke: var(--accent); }
+.divider circle + circle { fill: var(--accent); stroke: none; }
+.agendaDate { color: var(--muted); }
+.agenda {
+  list-style: none; margin: 26px auto 0; padding: 0; max-width: 900px; overflow: hidden; text-align: left;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+}
+.slot {
+  --c: transparent;
+  display: grid; grid-template-columns: 124px minmax(0, 1fr); column-gap: 22px;
+  padding: 18px 24px; border-top: 1px solid var(--line); box-shadow: inset 4px 0 0 var(--c);
+}
+.agenda > .slot { margin: 0; } /* undo the site-wide li + li gap */
+.agenda > .slot:first-child { border-top: 0; }
+.slotTime { font-weight: 600; font-size: 15px; color: var(--accent); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.slotTime span { color: var(--muted); font-weight: 500; }
+.slot h3 { font-size: 19px; font-weight: 600; line-height: 1.3; }
+.slot p { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+.slot.talk { --c: var(--blue); }
+.slot.oral { --c: var(--teal); }
+.slot.poster { --c: var(--green); background: color-mix(in srgb, var(--green) 7%, var(--surface)); }
+.slot.hl { --c: var(--gold); background: color-mix(in srgb, var(--gold) 9%, var(--surface)); }
+.slot.panel { --c: var(--purple); }
+.slot.brk { background: var(--bg-alt); padding-block: 11px; }
+.slot.brk h3 { font: 500 15px/1.65 var(--font-body); color: var(--muted); }
+.legend { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; padding: 0; margin: 22px 0 0; font-size: 13px; color: var(--muted); }
 .legend li::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; background: var(--c); }
 .legend .talk { --c: var(--blue); } .legend .oral { --c: var(--teal); } .legend .poster { --c: var(--green); }
 .legend .hl { --c: var(--gold); } .legend .panel { --c: var(--purple); }
@@ -237,7 +253,7 @@ a.ed:hover { transform: translateY(-3px); box-shadow: var(--shadow); text-decora
   .section { padding: 64px 0; }
   .hero { margin-bottom: 88px; }
   .countdown { padding: 16px 18px; }
-  .slot { gap: 12px; padding: 10px 14px; }
+  .slot { grid-template-columns: 1fr; row-gap: 4px; padding: 16px; }
   .contact { flex-direction: column; text-align: center; }
 }
 @media (prefers-reduced-motion: reduce) {
