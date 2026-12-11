@@ -45,12 +45,12 @@ const DEMOS = [
 ];
 
 /* [start, title, minutes, kind, detail]. The detail is the speaker's name for a
-   talk (Aaron Courville can only do mornings), the icon for a break, OpenReview paper ids
-   once the talks are picked (shown in 15-minute steps), and a short description otherwise. Talk order is a placeholder until it is decided. */
+   talk (Aaron Courville can only do mornings), the icon for a break, a list of 15-minute
+   slots (an OpenReview paper id, or null until the paper is picked), and a short description otherwise. Talk order is a placeholder until it is decided. */
 const SCHEDULE = [
   ['08:30', 'Opening remarks', 5, '', 'Organizers'],
   ['08:35', 'Invited talk 1', 45, 'talk', 'Aaron Courville'],
-  ['09:20', 'Spotlight talks', 30, 'oral', 'Two 15-minute talks. Papers to be announced.'],
+  ['09:20', 'Spotlight talks', 30, 'oral', [null, null]],
   ['09:50', 'Coffee break', 20, 'brk', 'coffee'],
   ['10:10', 'Invited talk 2', 45, 'talk', 'Zhijing Jin'],
   ['10:55', 'Lightning talks', 40, 'oral', 'Eight 5-minute talks. Papers to be announced.'],
@@ -140,9 +140,11 @@ function SlotBody({start, name, kind, detail}) {
         <h3>{name}</h3>
         <ol className={styles.timed}>
           {detail.map((id, i) => (
-            <li key={id}>
+            <li key={id || i}>
               <time>{endTime(start, i * 15)}</time>
-              <a href={`https://openreview.net/forum?id=${id}`} target="_blank" rel="noopener noreferrer">{papers.find(p => p.id === id).title}</a>
+              {id
+                ? <a href={`https://openreview.net/forum?id=${id}`} target="_blank" rel="noopener noreferrer">{papers.find(p => p.id === id).title}</a>
+                : <span>Paper to be announced</span>}
             </li>
           ))}
         </ol>
@@ -381,7 +383,7 @@ export default function CFP2027() {
       <Hero />
       <SectionNav active={active} />
 
-      <Section id="speakers" title={<>Invited Participants <small className={styles.tag}>(Tentative)</small></>}>
+      <Section id="speakers" title="Invited Participants">
         <div className={styles.people}>
           {people.speakers.map(({role, ...p}) => <Person key={p.name} person={p} />)}
         </div>
