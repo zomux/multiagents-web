@@ -55,16 +55,16 @@ const DEMOS = [
 
 /* [start, title, minutes, kind, detail]. The detail is the speaker's name for a
    talk (Aaron Courville can only do mornings), the icon for a break, the paper ids
-   for the 12-minute spotlights, and a short description otherwise. Talk order is a placeholder until it is decided. */
+   for the 15-minute spotlights, and a short description otherwise. Talk order is a placeholder until it is decided. */
 const SCHEDULE = [
   ['08:30', 'Opening remarks', 5, '', 'Organizers'],
   ['08:35', 'Invited talk 1', 45, 'talk', 'Aaron Courville'],
-  ['09:20', 'Spotlight talks', 25, 'oral', ['OiOgjjXlJK', 'jKYIyfaiIg']],
-  ['09:45', 'Coffee break', 20, 'brk', 'coffee'],
-  ['10:05', 'Invited talk 2', 45, 'talk', 'Zhijing Jin'],
-  ['10:50', 'Lightning talks', 40, 'oral', 'Eight 5-minute talks. Papers to be announced.'],
-  ['11:30', 'Poster session', 60, 'poster', '20 posters.'],
-  ['12:30', 'Lunch break', 90, 'brk', 'lunch'],
+  ['09:20', 'Spotlight talks', 30, 'oral', ['OiOgjjXlJK', 'jKYIyfaiIg']],
+  ['09:50', 'Coffee break', 20, 'brk', 'coffee'],
+  ['10:10', 'Invited talk 2', 45, 'talk', 'Zhijing Jin'],
+  ['10:55', 'Lightning talks', 40, 'oral', 'Eight 5-minute talks. Papers to be announced.'],
+  ['11:35', 'Poster session', 60, 'poster', '20 posters.'],
+  ['12:35', 'Lunch break', 85, 'brk', 'lunch'],
   ['14:00', 'Breakout discussions', 45, 'hl', 'Small groups around posted questions: what to measure, how to compare systems, how to evaluate human–agent teams. Each group reports back.'],
   ['14:45', 'Industry demo session', 45, 'hl', DEMOS],
   ['15:30', 'Coffee break', 20, 'brk', 'coffee'],
@@ -151,7 +151,7 @@ function SlotBody({start, name, kind, detail}) {
         <ol className={styles.timed}>
           {detail.map((id, i) => (
             <li key={id}>
-              <time>{endTime(start, i * 12)}</time>
+              <time>{endTime(start, i * 15)}</time>
               <a href={`https://openreview.net/forum?id=${id}`} target="_blank" rel="noopener noreferrer">{papers.find(p => p.id === id).title}</a>
             </li>
           ))}
