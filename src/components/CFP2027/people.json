@@ -1,11 +1,11 @@
 {
   "speakers": [
     {
-      "name": "Bo An",
-      "affiliation": "Nanyang Technological University",
-      "bio": "Game-theoretic and reinforcement-learning approaches to multi-agent decision making.",
-      "image": "bo_an",
-      "url": "https://personal.ntu.edu.sg/boan/",
+      "name": "Aaron Courville",
+      "affiliation": "Mila · Université de Montréal",
+      "bio": "Learning robust social strategies with LLM agents.",
+      "image": "aaron_courville",
+      "url": "https://mila.quebec/en/directory/aaron-courville",
       "status": "Confirmed"
     },
     {
@@ -25,19 +25,11 @@
       "status": "Confirmed"
     },
     {
-      "name": "Samy Bengio",
-      "affiliation": "Apple · EPFL",
-      "bio": "How capability scales as AI systems grow more composite.",
-      "image": "samy_bengio",
-      "url": "https://bengio.abracadoudou.com/",
-      "status": "Tentative"
-    },
-    {
-      "name": "Aaron Courville",
-      "affiliation": "Mila · Université de Montréal",
-      "bio": "Learning robust social strategies with LLM agents.",
-      "image": "aaron_courville",
-      "url": "https://mila.quebec/en/directory/aaron-courville",
+      "name": "Bo An",
+      "affiliation": "Nanyang Technological University",
+      "bio": "Game-theoretic and reinforcement-learning approaches to multi-agent decision making.",
+      "image": "bo_an",
+      "url": "https://personal.ntu.edu.sg/boan/",
       "status": "Confirmed"
     },
     {
@@ -57,6 +49,14 @@
       "url": "https://www.cs.ubc.ca/~kevinlb/",
       "role": "Panelist",
       "status": "Confirmed"
+    },
+    {
+      "name": "Samy Bengio",
+      "affiliation": "Apple · EPFL",
+      "bio": "How capability scales as AI systems grow more composite.",
+      "image": "samy_bengio",
+      "url": "https://bengio.abracadoudou.com/",
+      "status": "Tentative"
     }
   ],
   "organizers": [
