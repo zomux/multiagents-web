@@ -106,7 +106,7 @@ function SlotBody({start, name, kind, detail}) {
         <div>
           <div className={styles.slotKind}>{name}</div>
           <h3>{p.name}</h3>
-          <p>{p.affiliation}</p>
+          <Affiliation person={p} />
         </div>
       </div>
     );
@@ -172,6 +172,42 @@ const DATES = [
   ['Dec 10, 2026', 'Notification of acceptance', true],
   ['Feb 23, 2027', 'Workshop, Montréal'],
 ];
+
+/* Institution -> [file in static/2027, display height in px]. An institution that is
+   not listed shows its name instead. */
+const LOGOS = {
+  'Apple': ['logos/apple.svg', 28],
+  'Columbia University': ['logos/columbia.svg', 28],
+  'EPFL': ['logos/epfl.svg', 32],
+  'Google DeepMind': ['logos/deepmind.svg', 17],
+  "King's College London": ['logos/kcl.svg', 34],
+  'LinkedIn': ['logos/linkedin.svg', 28],
+  'Microsoft': ['logos/microsoft.svg', 26],
+  'Mila': ['logos/mila.svg', 28],
+  'Nanyang Technological University': ['logos/ntu.png', 38],
+  'OpenAgents': ['logos/openagents.png', 32],
+  'Salesforce': ['salesforce.svg', 38],
+  'Thomson Reuters Labs': ['logos/thomson-reuters.svg', 22],
+  'Université de Montréal': ['logos/udem.svg', 19],
+  'University of British Columbia': ['logos/ubc.svg', 32],
+  'University of Toronto': ['logos/toronto.svg', 34],
+  'University of Washington': ['logos/uw.svg', 28],
+  'University of Waterloo': ['logos/waterloo.png', 40],
+};
+
+function Affiliation({person}) {
+  return (
+    <div className={styles.affs}>
+      {person.affiliation.split(' · ').map(name => {
+        const logo = LOGOS[name];
+        return logo
+          ? <img key={name} src={`/2027/${logo[0]}`} alt={name} title={name} style={{height: logo[1]}} loading="lazy" />
+          : <span key={name}>{name}</span>;
+      })}
+      {person.role && <span>{person.role}</span>}
+    </div>
+  );
+}
 
 function initials(name) {
   return name.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
@@ -308,7 +344,7 @@ function Person({person}) {
       {face}
       <div>
         <h3>{person.url ? <a href={person.url} target="_blank" rel="noopener noreferrer" className={styles.personLink}>{person.name}</a> : person.name}</h3>
-        <p className={styles.aff}>{person.affiliation}{person.role && <> · {person.role}</>}</p>
+        <Affiliation person={person} />
         {person.bio && <p className={styles.bio}>{person.bio}</p>}
       </div>
     </article>
