@@ -42,8 +42,6 @@ const TOPICS = [
 
 /* Accepted industry demos, 20 minutes each with a 5-minute switch between. `org` picks a logo from LOGOS when known. */
 const DEMOS = [
-  {title: 'AgentCore Memory', presenter: 'Jiarong Jiang', org: 'Amazon Web Services'},
-  {title: 'MonopolyBench', presenter: 'Kushagra Bharti'},
 ];
 
 /* [start, title, minutes, kind, detail]. The detail is the speaker's name for a
@@ -59,7 +57,7 @@ const SCHEDULE = [
   ['11:35', 'Poster session', 60, 'poster', '20 posters.'],
   ['12:35', 'Lunch break', 85, 'brk', 'lunch'],
   ['14:00', 'Breakout discussions', 45, 'hl', 'Small groups around posted questions: what to measure, how to compare systems, how to evaluate human–agent teams. Each group reports back.'],
-  ['14:45', 'Industry demo session', 45, 'hl', DEMOS],
+  ['14:45', 'Industry demo session', 45, 'hl', 'Live demos of deployed multi-agent systems. Presenters to be announced.'],
   ['15:30', 'Coffee break', 20, 'brk', 'coffee'],
   ['15:50', 'Invited talk 3', 45, 'talk', 'Joel Z. Leibo'],
   ['16:35', 'Invited talk 4', 45, 'talk', 'Bo An'],
