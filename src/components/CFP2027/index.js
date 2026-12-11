@@ -165,9 +165,9 @@ function Agenda() {
 }
 
 const DATES = [
-  ['Oct 2, 2026', 'Call for participation'],
-  ['Nov 20, 2026', 'Paper submission deadline (23:59 AoE)', true],
-  ['Dec 10, 2026', 'Notification of acceptance'],
+  ['Oct 2, 2026', 'Call for participation', true],
+  ['Nov 20, 2026', 'Paper submission deadline', true],
+  ['Dec 10, 2026', 'Notification of acceptance', true],
   ['Feb 23, 2027', 'Workshop, Montréal'],
 ];
 
@@ -395,13 +395,12 @@ export default function CFP2027() {
         </ol>
       </Section>
 
-      <Section id="dates" alt kicker="Timeline" title="Important dates">
+      <Section id="dates" alt title="Important dates">
         <div className={styles.dates}>
-          {DATES.map(([d, label, key]) => (
-            <div key={d} className={clsx(styles.date, styles.reveal, key && styles.key)}><b>{d}</b><span>{label}</span></div>
+          {DATES.map(([d, label, done]) => (
+            <div key={d} className={clsx(styles.date, done && styles.done)}><b>{d}</b><span>{label}</span></div>
           ))}
         </div>
-        <p className={styles.note}>Dates follow the schedule set by the AAAI-27 workshop chairs and may change.</p>
       </Section>
 
       <Section id="topics" kicker="Call for papers" title="Topics of interest" sub="Submissions on the following topics are welcome, but not limited to them.">
