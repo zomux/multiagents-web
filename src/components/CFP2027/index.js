@@ -24,11 +24,11 @@ const SECTIONS = [
   ['schedule', 'Schedule'],
   ['organizers', 'Organizers'],
   ['papers', 'Papers'],
-  ['overview', 'Overview'],
-  ['dates', 'Dates'],
-  ['topics', 'Topics'],
-  ['submit', 'Submit'],
   ['series', 'Past editions'],
+  ['overview', 'Overview'],
+  ['topics', 'Topics'],
+  ['dates', 'Dates'],
+  ['submit', 'Submit'],
   ['sponsors', 'Sponsors'],
 ];
 
@@ -301,7 +301,7 @@ function Section({id, alt, label, kicker, title, sub, children}) {
 
 function Person({person}) {
   const face = person.image
-    ? <img src={`/2027/${person.image}.webp`} alt="" loading="lazy" width="72" height="72" />
+    ? <img src={`/2027/${person.image}.webp`} alt="" loading="lazy" width="112" height="112" />
     : <div className={styles.initials} aria-hidden="true">{initials(person.name)}</div>;
   return (
     <article className={styles.person}>
@@ -309,7 +309,7 @@ function Person({person}) {
       <div>
         <h3>{person.url ? <a href={person.url} target="_blank" rel="noopener noreferrer" className={styles.personLink}>{person.name}</a> : person.name}</h3>
         <p className={styles.aff}>{person.affiliation}{person.role && <> · {person.role}</>}</p>
-        <p className={styles.bio}>{person.bio}</p>
+        {person.bio && <p className={styles.bio}>{person.bio}</p>}
       </div>
     </article>
   );
@@ -340,7 +340,7 @@ export default function CFP2027() {
       <Hero />
       <SectionNav active={active} />
 
-      <Section id="speakers" title="Invited Participants (Tentative)">
+      <Section id="speakers" title={<>Invited Participants <small className={styles.tag}>(Tentative)</small></>}>
         <div className={styles.people}>
           {people.speakers.map(({role, ...p}) => <Person key={p.name} person={p} />)}
         </div>
@@ -352,7 +352,7 @@ export default function CFP2027() {
 
       <Section id="organizers" title="Organizers">
         <div className={styles.people}>
-          {people.organizers.map(p => <Person key={p.name} person={p} />)}
+          {people.organizers.map(({bio, ...p}) => <Person key={p.name} person={p} />)}
         </div>
       </Section>
 
@@ -368,7 +368,15 @@ export default function CFP2027() {
         </ol>
       </Section>
 
-      <Section id="overview" title="The measurement gap">
+      <Section id="series" title="Third edition of WMAC">
+        <div className={styles.editions}>
+          <Link className={clsx(styles.ed, styles.reveal)} to="/2025-agenda/"><span>AAAI-25 · Workshop · Philadelphia</span><h3>WMAC 2025</h3><div className={styles.nums}><p><b>33</b>submissions</p><p><b>178</b>registered</p></div></Link>
+          <Link className={clsx(styles.ed, styles.reveal)} to="/2026/"><span>AAAI-26 · Bridge Program · Singapore</span><h3>WMAC 2026</h3><div className={styles.nums}><p><b>42</b>submissions</p><p><b>360</b>registered</p></div></Link>
+          <div className={clsx(styles.ed, styles.now, styles.reveal)}><span>AAAI-27 · Workshop · Montréal</span><h3>WMAC 2027</h3><div className={styles.nums}><p><b>124</b>submissions</p><p><b>&nbsp;</b>registered</p></div></div>
+        </div>
+      </Section>
+
+      <Section id="overview" alt title="Overview: The Measurement Gap">
         <div className={styles.twoCol}>
           <p>Real systems now run on teams of agents, often with people in the loop. Standard benchmarks still score one model on one task, so they miss coordination cost, specialization, and whether adding an agent helps at all. WMAC 2027 asks: <strong>how do we know a group of agents is working well together?</strong></p>
           <aside className={styles.questions}>
@@ -381,14 +389,6 @@ export default function CFP2027() {
         </div>
       </Section>
 
-      <Section id="dates" alt title="Important dates">
-        <div className={styles.dates}>
-          {DATES.map(([d, label, done]) => (
-            <div key={d} className={clsx(styles.date, done && styles.done)}><b>{d}</b><span>{label}</span></div>
-          ))}
-        </div>
-      </Section>
-
       <Section id="topics" title="Topics of interest">
         <div className={styles.cards}>
           {TOPICS.map(([ico, h, p]) => (
@@ -397,21 +397,21 @@ export default function CFP2027() {
         </div>
       </Section>
 
-      <Section id="submit" alt title="Submission guidelines">
+      <Section id="dates" alt title="Important dates">
+        <div className={styles.dates}>
+          {DATES.map(([d, label, done]) => (
+            <div key={d} className={clsx(styles.date, done && styles.done)}><b>{d}</b><span>{label}</span></div>
+          ))}
+        </div>
+      </Section>
+
+      <Section id="submit" title="Submission guidelines">
         <ul className={styles.checks}>
           <li><b>Format:</b> the <Link href="https://aaai.org/authorkit27/">AAAI-27 Author Kit</Link>, anonymized, with double-blind review on OpenReview.</li>
           <li><b>Full papers:</b> up to 8 pages. <b>Short, demo, and position papers:</b> up to 4. References and appendices don't count.</li>
           <li><b>Non-archival:</b> you can still publish elsewhere.</li>
           <li><b>Best Student Paper Award</b> for master's and PhD students.</li>
         </ul>
-      </Section>
-
-      <Section id="series" title="Third edition of WMAC">
-        <div className={styles.editions}>
-          <Link className={clsx(styles.ed, styles.reveal)} to="/2025-agenda/"><span>AAAI-25 · Workshop · Philadelphia</span><h3>WMAC 2025</h3><div className={styles.nums}><p><b>33</b>submissions</p><p><b>178</b>registered</p></div></Link>
-          <Link className={clsx(styles.ed, styles.reveal)} to="/2026/"><span>AAAI-26 · Bridge Program · Singapore</span><h3>WMAC 2026</h3><div className={styles.nums}><p><b>42</b>submissions</p><p><b>360</b>registered</p></div></Link>
-          <div className={clsx(styles.ed, styles.now, styles.reveal)}><span>AAAI-27 · Workshop · Montréal</span><h3>WMAC 2027</h3><div className={styles.nums}><p><b>124</b>submissions</p><p><b>&nbsp;</b>registered</p></div></div>
-        </div>
       </Section>
 
       <Section id="sponsors" alt title="Sponsors">

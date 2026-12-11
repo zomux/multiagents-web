@@ -107,7 +107,7 @@
 .section.alt { background: var(--bg-alt); }
 .kicker { font: 600 13px var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
 .h2 { font-size: clamp(28px, 3.6vw, 40px); letter-spacing: -.01em; margin-bottom: 14px; }
-.tag { font-size: .45em; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; opacity: .65; vertical-align: middle; margin-left: 6px; }
+.tag { font-size: .45em; font-weight: 500; opacity: .65; vertical-align: middle; margin-left: 6px; }
 .sub { color: var(--muted); max-width: 720px; margin: 0 0 40px; }
 .note { color: var(--muted); font-size: 14px; margin: 24px 0 0; }
 .twoCol { display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px; align-items: start; margin-top: 28px; }
@@ -127,10 +127,10 @@
 .card p { margin: 0; color: var(--muted); font-size: 15px; }
 
 /* ---------- people ---------- */
-.people { display: grid; gap: 12px; margin-top: 20px; }
-.person { display: flex; align-items: center; gap: 20px; padding: 16px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
-.person img, .initials { flex: none; width: 72px; height: 72px; border-radius: 50%; object-fit: cover; object-position: center 20%; border: 2px solid var(--accent); }
-.initials { display: grid; place-items: center; background: var(--grad); color: #06202b; font: 700 24px var(--font-display); }
+.people { display: grid; gap: 6px; margin-top: 20px; }
+.person { display: flex; align-items: center; gap: 20px; padding: 10px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+.person img, .initials { flex: none; width: 112px; height: 112px; border-radius: 50%; object-fit: cover; object-position: center 20%; border: 2px solid var(--accent); }
+.initials { display: grid; place-items: center; background: var(--grad); color: #06202b; font: 700 36px var(--font-display); }
 .person h3 { font-size: 19px; }
 .personLink { color: inherit; }
 .personLink:hover { color: var(--accent); }
@@ -231,6 +231,8 @@ a.ed:hover { transform: translateY(-3px); box-shadow: var(--shadow); text-decora
   .credit { top: auto; bottom: 8px; right: 12px; }
   .cards, .editions { grid-template-columns: 1fr; }
   .section { padding: 36px 0; }
+  .person { gap: 14px; padding: 10px 12px; }
+  .person img, .initials { width: 88px; height: 88px; }
   .dates { grid-template-columns: 1fr; }
   .date { padding: 0 0 22px 36px; text-align: left; }
   .date:last-child { padding-bottom: 0; }
