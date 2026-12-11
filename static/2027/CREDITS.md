@@ -18,4 +18,4 @@
 
 ## Institution logos (`logos/`)
 
-Trademarks of their owners, used to identify affiliations. Wikimedia Commons: Apple, Columbia, EPFL, King's College London, LinkedIn, Microsoft, Thomson Reuters, UBC, Université de Montréal, University of Washington, University of Waterloo. Official websites: Mila, NTU. Supplied by the organizers: Google DeepMind, OpenAgents, University of Toronto, Vector Institute.
+Trademarks of their owners, used to identify affiliations. Wikimedia Commons: Amazon Web Services, Apple, Columbia, EPFL, King's College London, LinkedIn, Microsoft, Thomson Reuters, UBC, Université de Montréal, University of Washington, University of Waterloo. Official websites: Mila, NTU. Supplied by the organizers: Google DeepMind, OpenAgents, University of Toronto, Vector Institute.

@@ -136,7 +136,7 @@
 .personLink:hover { color: var(--accent); }
 .affs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin: 6px 0; color: var(--accent); font-size: 14px; font-weight: 600; }
 .affs img { width: auto; max-width: 180px; object-fit: contain; }
-:global([data-theme='dark']) .affs img { background: #fff; padding: 3px 6px; border-radius: 6px; box-sizing: content-box; }
+:global([data-theme='dark']) :is(.affs, .demos) img { background: #fff; padding: 3px 6px; border-radius: 6px; box-sizing: content-box; }
 .bio { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.5; }
 
 /* ---------- schedule ---------- */
@@ -163,6 +163,9 @@
 .slot.poster, .slot.hl { background: color-mix(in srgb, var(--teal) 10%, var(--surface)); }
 .timed { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 7px; }
 .timed li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); column-gap: 10px; margin: 0; color: var(--muted); font-size: 15px; }
+.demos li { align-items: center; color: var(--ink); }
+.demos time { color: var(--muted); }
+.demos span { display: inline-flex; align-items: center; gap: 10px; }
 .timed time { font-weight: 600; font-variant-numeric: tabular-nums; }
 .slot.brk { background: color-mix(in srgb, var(--gold) 15%, var(--surface)); padding-block: 11px; }
 .slot.brk h3 { display: flex; align-items: center; gap: 10px; font: 500 15px/1.65 var(--font-body); color: var(--muted); }

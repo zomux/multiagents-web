@@ -47,6 +47,9 @@ const TOPICS = [
   ['🚀', 'Applications', 'Case studies of collective performance, successful or not.'],
 ];
 
+/* Accepted industry demos, 15 minutes each. `org` picks a logo from LOGOS when known. */
+const DEMOS = [{title: 'AgentCore Memory', org: 'Amazon Web Services'}, {title: 'MonopolyBench'}];
+
 /* [start, title, minutes, kind, detail]. The detail is the speaker's name for a
    talk (Aaron Courville can only do mornings), the icon for a break, the paper ids
    for the 12-minute spotlights, and a short description otherwise. Talk order is a placeholder until it is decided. */
@@ -60,12 +63,12 @@ const SCHEDULE = [
   ['11:30', 'Poster session', 60, 'poster', '20 posters.'],
   ['12:30', 'Lunch break', 90, 'brk', 'lunch'],
   ['14:00', 'Breakout discussions', 45, 'hl', 'Small groups around posted questions: what to measure, how to compare systems, how to evaluate human–agent teams. Each group reports back.'],
-  ['14:45', 'Industry demo session', 45, 'hl', 'Live walkthroughs of deployed multi-agent systems, with questions mid-demo.'],
-  ['15:30', 'Coffee break', 20, 'brk', 'coffee'],
-  ['15:50', 'Invited talk 3', 45, 'talk', 'Joel Z. Leibo'],
-  ['16:35', 'Invited talk 4', 45, 'talk', 'Bo An'],
-  ['17:20', 'Panel discussion', 45, 'panel'],
-  ['18:05', 'Awards & closing', 10, '', 'Organizers'],
+  ['14:45', 'Industry demo session', 30, 'hl', DEMOS],
+  ['15:15', 'Coffee break', 20, 'brk', 'coffee'],
+  ['15:35', 'Invited talk 3', 45, 'talk', 'Joel Z. Leibo'],
+  ['16:20', 'Invited talk 4', 45, 'talk', 'Bo An'],
+  ['17:05', 'Panel discussion', 45, 'panel'],
+  ['17:50', 'Awards & closing', 10, '', 'Organizers'],
 ];
 
 /* Start time plus a length in minutes, as HH:MM. */
@@ -123,6 +126,21 @@ function SlotBody({start, name, kind, detail}) {
       </>
     );
   }
+  if (detail === DEMOS) {
+    return (
+      <>
+        <h3>{name}</h3>
+        <ol className={clsx(styles.timed, styles.demos)}>
+          {DEMOS.map(({title, org}, i) => (
+            <li key={title}>
+              <time>{endTime(start, i * 15)}</time>
+              <span>{org && <img src={`/2027/${LOGOS[org][0]}`} alt={org} style={{height: LOGOS[org][1]}} loading="lazy" />}{title}</span>
+            </li>
+          ))}
+        </ol>
+      </>
+    );
+  }
   if (Array.isArray(detail)) {
     return (
       <>
@@ -175,6 +193,7 @@ const DATES = [
 /* Institution -> [file in static/2027, display height in px]. An institution that is
    not listed shows its name instead. */
 const LOGOS = {
+  'Amazon Web Services': ['logos/aws.svg', 22],
   'Apple': ['logos/apple.svg', 28],
   'Columbia University': ['logos/columbia.svg', 28],
   'EPFL': ['logos/epfl.svg', 32],
