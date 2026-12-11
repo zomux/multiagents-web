@@ -179,6 +179,9 @@
 .faces { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 .faces .avatar { width: 42px; height: 42px; margin: 0; }
 .slot.poster, .slot.hl { background: color-mix(in srgb, var(--teal) 10%, var(--surface)); }
+.timed { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 7px; }
+.timed li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); column-gap: 10px; margin: 0; color: var(--muted); font-size: 15px; }
+.timed time { font-weight: 600; font-variant-numeric: tabular-nums; }
 .slot.brk { background: color-mix(in srgb, var(--gold) 15%, var(--surface)); padding-block: 11px; }
 .slot.brk h3 { display: flex; align-items: center; gap: 10px; font: 500 15px/1.65 var(--font-body); color: var(--muted); }
 .slotIcon { flex: none; width: 20px; height: 20px; fill: none; stroke: color-mix(in srgb, var(--gold) 75%, var(--ink)); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -189,8 +192,9 @@
 }
 
 /* ---------- accepted papers ---------- */
-.papers { list-style: none; margin: 28px 0 0; padding: 0; columns: 2; column-gap: 48px; }
-.papers li { break-inside: avoid; margin: 0; padding: 14px 0; border-top: 1px solid var(--line); }
+.papers { list-style: none; margin: 28px 0 0; padding: 0; }
+.papers li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); margin: 0; padding: 14px 0; border-top: 1px solid var(--line); }
+.papers li > span { grid-row: span 2; color: var(--muted); font-weight: 600; line-height: 1.4; font-variant-numeric: tabular-nums; }
 .papers li > a { display: block; font-weight: 600; line-height: 1.4; }
 .papers li > p { margin: 4px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
 
@@ -253,7 +257,6 @@ a.ed:hover { transform: translateY(-3px); box-shadow: var(--shadow); text-decora
   .credit { top: auto; bottom: 8px; right: 12px; }
   .speakers .person, .orgs .person { flex-basis: 100%; }
   .cards, .editions { grid-template-columns: 1fr; }
-  .papers { columns: 1; }
   .section { padding: 64px 0; }
   .hero { margin-bottom: 88px; }
   .countdown { padding: 16px 18px; }

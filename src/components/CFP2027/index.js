@@ -54,21 +54,21 @@ const TOPICS = [
 const SCHEDULE = [
   ['08:30', 'Opening remarks', 5, '', 'Organizers'],
   ['08:35', 'Invited talk 1', 45, 'talk', 'Aaron Courville'],
-  ['09:20', 'Oral presentation 1', 20, 'oral'],
-  ['09:40', 'Coffee break', 20, 'brk', 'coffee'],
-  ['10:00', 'Invited talk 2', 45, 'talk', 'Zhijing Jin'],
-  ['10:45', 'Lightning talks', 15, 'oral'],
-  ['11:00', 'Poster session', 60, 'poster'],
-  ['12:00', 'Lunch break', 90, 'brk', 'lunch'],
+  ['09:20', 'Oral session 1', 45, 'oral'],
+  ['10:05', 'Coffee break', 20, 'brk', 'coffee'],
+  ['10:25', 'Invited talk 2', 45, 'talk', 'Zhijing Jin'],
+  ['11:10', 'Lightning talks', 15, 'oral'],
+  ['11:25', 'Poster session', 60, 'poster'],
+  ['12:25', 'Lunch break', 65, 'brk', 'lunch'],
   ['13:30', 'Breakout discussions', 45, 'hl', 'Small groups around posted questions: what to measure, how to compare systems, how to evaluate human–agent teams. Each group reports back.'],
   ['14:15', 'Industry demo session', 45, 'hl', 'Live walkthroughs of deployed multi-agent systems, with questions mid-demo.'],
   ['15:00', 'Coffee break', 20, 'brk', 'coffee'],
   ['15:20', 'Invited talk 3', 45, 'talk', 'Joel Z. Leibo'],
-  ['16:05', 'Oral presentation 2', 20, 'oral'],
-  ['16:25', 'Invited talk 4', 45, 'talk', 'Bo An'],
-  ['17:10', 'Oral presentation 3', 20, 'oral'],
-  ['17:30', 'Panel discussion', 30, 'panel'],
-  ['18:00', 'Awards & closing', 10, '', 'Organizers'],
+  ['16:05', 'Oral session 2', 45, 'oral'],
+  ['16:50', 'Invited talk 4', 45, 'talk', 'Bo An'],
+  ['17:35', 'Oral session 3', 45, 'oral'],
+  ['18:20', 'Panel discussion', 30, 'panel'],
+  ['18:50', 'Awards & closing', 10, '', 'Organizers'],
 ];
 
 /* Start time plus a length in minutes, as HH:MM. */
@@ -100,7 +100,7 @@ function Avatar({person}) {
   return <img className={styles.avatar} src={`/2027/${person.image}.webp`} alt="" loading="lazy" width="60" height="60" />;
 }
 
-function SlotBody({name, kind, detail}) {
+function SlotBody({start, name, kind, detail}) {
   if (kind === 'talk') {
     const p = people.speakers.find(x => x.name === detail);
     return (
@@ -127,6 +127,16 @@ function SlotBody({name, kind, detail}) {
       </>
     );
   }
+  if (kind === 'oral' && name.startsWith('Oral')) {
+    return (
+      <>
+        <h3>{name}</h3>
+        <ol className={styles.timed}>
+          {[0, 15, 30].map(m => <li key={m}><time>{endTime(start, m)}</time> Paper to be announced</li>)}
+        </ol>
+      </>
+    );
+  }
   return <><h3>{name}</h3>{detail && <p>{detail}</p>}</>;
 }
 
@@ -146,7 +156,7 @@ function Agenda() {
         return (
           <li key={start} className={clsx(styles.slot, kind && styles[kind], live && styles.isNow)}>
             <div className={styles.slotTime}>{start} <span>– {end}</span>{live && <b className={styles.nowTag}>Now</b>}</div>
-            <div><SlotBody name={name} kind={kind} detail={detail} /></div>
+            <div><SlotBody start={start} name={name} kind={kind} detail={detail} /></div>
           </li>
         );
       })}
@@ -374,14 +384,15 @@ export default function CFP2027() {
       </Section>
 
       <Section id="papers" title="Accepted papers">
-        <ul className={styles.papers}>
-          {papers.map(p => (
+        <ol className={styles.papers}>
+          {papers.map((p, i) => (
             <li key={p.id}>
+              <span>{i + 1}</span>
               <a href={`https://openreview.net/forum?id=${p.id}`} target="_blank" rel="noopener noreferrer">{p.title}</a>
               <p>{p.authors}</p>
             </li>
           ))}
-        </ul>
+        </ol>
       </Section>
 
       <Section id="dates" alt kicker="Timeline" title="Important dates">
