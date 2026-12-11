@@ -116,11 +116,11 @@ function SlotBody({name, kind, detail}) {
     return <h3><svg className={styles.slotIcon} viewBox="0 0 24 24" aria-hidden="true">{ICONS[detail]}</svg>{name}</h3>;
   }
   if (kind === 'panel') {
-    const panel = people.speakers.filter(x => x.role === 'Panelist');
+    const panel = people.speakers.filter(x => x.status === 'Confirmed');
     return (
       <>
         <h3>{name}</h3>
-        <p>{panel.map((x, i) => <React.Fragment key={x.name}>{i > 0 && ' · '}<strong>{x.name}</strong>, {x.affiliation.split(' · ')[0]}</React.Fragment>)}</p>
+        <p>{panel.map(x => x.name).join(', ')}</p>
         <div className={styles.faces}>{panel.map(x => <Avatar key={x.name} person={x} />)}</div>
       </>
     );
