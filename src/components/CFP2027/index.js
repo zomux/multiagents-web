@@ -20,8 +20,8 @@ const EVENT_JSONLD = JSON.stringify({
 });
 
 const SECTIONS = [
-  ['overview', 'Overview'],
   ['topics', 'Topics'],
+  ['overview', 'Overview'],
   ['speakers', 'Speakers'],
   ['schedule', 'Schedule'],
   ['dates', 'Dates'],
@@ -46,27 +46,111 @@ const TOPICS = [
   ['🚀', 'Applications', 'Case studies from software engineering, scientific discovery, robotics, healthcare, and economics where collective performance was measured, successfully or not.'],
 ];
 
+/* [start, title, minutes, kind, detail]. The detail is the speaker's name for a
+   talk (Aaron Courville can only do mornings), the icon for a break, and a short
+   description otherwise. Talk order is a placeholder until it is decided. */
 const SCHEDULE = [
-  ['08:30', 'Opening remarks', '5 min'],
-  ['08:35', 'Invited talk 1', '45 min', 'talk'],
-  ['09:20', 'Oral presentation 1', '20 min', 'oral'],
-  ['09:40', 'Coffee break', '20 min', 'brk'],
-  ['10:00', 'Invited talk 2', '45 min', 'talk'],
-  ['10:45', 'Lightning talks', '15 min', 'oral'],
-  ['11:00', 'Poster session', '60 min', 'poster'],
-  ['12:00', 'Lunch break', '90 min', 'brk'],
-  ['13:30', 'Breakout discussions', '45 min', 'hl', 'Small groups around posted questions: what to measure, how to compare systems, how to evaluate human–agent teams. Each group reports back.'],
-  ['14:15', 'Industry demo session', '45 min', 'hl', 'Live walkthroughs of deployed multi-agent systems, with questions mid-demo.'],
-  ['15:00', 'Coffee break', '20 min', 'brk'],
-  ['15:20', 'Invited talk 3', '45 min', 'talk'],
-  ['16:05', 'Oral presentation 2', '20 min', 'oral'],
-  ['16:25', 'Invited talk 4', '45 min', 'talk'],
-  ['17:10', 'Oral presentation 3', '20 min', 'oral'],
-  ['17:30', 'Panel discussion', '30 min', 'panel'],
-  ['18:00', 'Awards & closing', '10 min'],
+  ['08:30', 'Opening remarks', 5, '', 'Organizers'],
+  ['08:35', 'Invited talk 1', 45, 'talk', 'Aaron Courville'],
+  ['09:20', 'Oral presentation 1', 20, 'oral'],
+  ['09:40', 'Coffee break', 20, 'brk', 'coffee'],
+  ['10:00', 'Invited talk 2', 45, 'talk', 'Zhijing Jin'],
+  ['10:45', 'Lightning talks', 15, 'oral'],
+  ['11:00', 'Poster session', 60, 'poster'],
+  ['12:00', 'Lunch break', 90, 'brk', 'lunch'],
+  ['13:30', 'Breakout discussions', 45, 'hl', 'Small groups around posted questions: what to measure, how to compare systems, how to evaluate human–agent teams. Each group reports back.'],
+  ['14:15', 'Industry demo session', 45, 'hl', 'Live walkthroughs of deployed multi-agent systems, with questions mid-demo.'],
+  ['15:00', 'Coffee break', 20, 'brk', 'coffee'],
+  ['15:20', 'Invited talk 3', 45, 'talk', 'Joel Z. Leibo'],
+  ['16:05', 'Oral presentation 2', 20, 'oral'],
+  ['16:25', 'Invited talk 4', 45, 'talk', 'Bo An'],
+  ['17:10', 'Oral presentation 3', 20, 'oral'],
+  ['17:30', 'Panel discussion', 45, 'panel'],
+  ['18:15', 'Awards & closing', 10, '', 'Organizers'],
 ];
 
-const LEGEND = [['talk', 'Invited talk'], ['oral', 'Contributed'], ['poster', 'Poster'], ['hl', 'Interactive'], ['panel', 'Panel']];
+/* Start time plus a length in minutes, as HH:MM. */
+function endTime(start, minutes) {
+  const [h, m] = start.split(':').map(Number);
+  const t = h * 60 + m + minutes;
+  return [Math.floor(t / 60), t % 60].map(n => String(n).padStart(2, '0')).join(':');
+}
+
+/* The "HH:MM" it is now in Montréal on the workshop day, else null.
+   Add ?now=HH:MM to the address to preview it on any day. */
+function workshopClock() {
+  const preview = /[?&]now=(\d{2}:\d{2})\b/.exec(window.location.search);
+  if (preview) return preview[1];
+  const f = {};
+  new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Toronto', year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  }).formatToParts(new Date()).forEach(p => { f[p.type] = p.value; });
+  return `${f.year}-${f.month}-${f.day}` === '2027-02-23' ? `${f.hour}:${f.minute}` : null;
+}
+
+const ICONS = {
+  coffee: <path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 2.5v3M12.5 2.5v3" />,
+  lunch: <path d="M4 2.5v5a3 3 0 0 0 6 0v-5M7 2.5v19M19 14V2.5c-3 1.5-4 5-4 8.5v3zM19 14v7.5" />,
+};
+
+function Avatar({person}) {
+  return <img className={styles.avatar} src={`/2027/${person.image}.webp`} alt="" loading="lazy" width="60" height="60" />;
+}
+
+function SlotBody({name, kind, detail}) {
+  if (kind === 'talk') {
+    const p = people.speakers.find(x => x.name === detail);
+    return (
+      <div className={styles.slotTalk}>
+        <Avatar person={p} />
+        <div>
+          <div className={styles.slotKind}>{name}</div>
+          <h3>{p.name}</h3>
+          <p>{p.affiliation}</p>
+        </div>
+      </div>
+    );
+  }
+  if (kind === 'brk') {
+    return <h3><svg className={styles.slotIcon} viewBox="0 0 24 24" aria-hidden="true">{ICONS[detail]}</svg>{name}</h3>;
+  }
+  if (kind === 'panel') {
+    const panel = people.speakers.filter(x => x.status === 'Confirmed');
+    return (
+      <>
+        <h3>{name}</h3>
+        <p>{panel.map(x => x.name).join(', ')}</p>
+        <div className={styles.faces}>{panel.map(x => <Avatar key={x.name} person={x} />)}</div>
+      </>
+    );
+  }
+  return <><h3>{name}</h3>{detail && <p>{detail}</p>}</>;
+}
+
+function Agenda() {
+  const [now, setNow] = useState(null);
+  useEffect(() => {
+    const tick = () => setNow(workshopClock());
+    tick();
+    const id = setInterval(tick, 30000);
+    return () => clearInterval(id);
+  }, []);
+  return (
+    <ol className={styles.agenda}>
+      {SCHEDULE.map(([start, name, dur, kind, detail]) => {
+        const end = endTime(start, dur);
+        const live = now && now >= start && now < end;
+        return (
+          <li key={start} className={clsx(styles.slot, kind && styles[kind], live && styles.isNow)}>
+            <div className={styles.slotTime}>{start} <span>– {end}</span>{live && <b className={styles.nowTag}>Now</b>}</div>
+            <div><SlotBody name={name} kind={kind} detail={detail} /></div>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
 
 const DATES = [
   ['Oct 2, 2026', 'Call for participation'],
@@ -201,26 +285,29 @@ function Section({id, alt, kicker, title, sub, children}) {
   );
 }
 
-function Person({person, variant}) {
-  const face = person.image
-    ? <img src={`/2027/${person.image}.webp`} alt={person.name} loading="lazy" width="132" height="132" />
-    : <div className={styles.initials} role="img" aria-label={person.name}>{initials(person.name)}</div>;
-  const link = (el) => person.url
-    ? <a href={person.url} target="_blank" rel="noopener noreferrer" className={styles.personLink} aria-label={`${person.name} homepage`}>{el}</a>
-    : el;
+function Person({person}) {
+  const Row = person.url ? 'a' : 'div';
+  const link = person.url && {href: person.url, target: '_blank', rel: 'noopener noreferrer'};
   return (
-    <article className={clsx(styles.person, styles.reveal)}>
-      {link(face)}
-      <h3>{link(person.name)}</h3>
-      <p className={styles.aff}>{person.affiliation}{person.role && <> · {person.role}</>}</p>
-      <p className={clsx(styles.bio, variant === 'speaker' && styles.bioCenter)}>{person.bio}</p>
-    </article>
+    <li className={styles.reveal}>
+      <Row className={styles.person} {...link}>
+        {person.image
+          ? <img src={`/2027/${person.image}.webp`} alt="" loading="lazy" width="64" height="64" />
+          : <span className={styles.initials} aria-hidden="true">{initials(person.name)}</span>}
+        <h3>{person.name}</h3>
+        <span className={styles.aff}>{person.affiliation}</span>
+      </Row>
+    </li>
   );
+}
+
+function People({list}) {
+  return <ul className={styles.people}>{list.map(p => <Person key={p.name} person={p} />)}</ul>;
 }
 
 export default function CFP2027() {
   const root = useRef(null);
-  const [active, setActive] = useState('overview');
+  const [active, setActive] = useState('topics');
   const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
@@ -243,33 +330,7 @@ export default function CFP2027() {
       <Hero />
       <SectionNav active={active} />
 
-      <Section id="overview" kicker="Overview" title="The measurement gap">
-        <div className={styles.twoCol}>
-          <div className={styles.prose}>
-            <p>Modern agent deployments rarely consist of a single model. A coding assistant delegates to sub-agents for retrieval, editing, and verification; research prototypes organize dozens of agents into societies that negotiate and trade; and most real systems keep humans in the loop. How well these pieces work together decides how well the system works.</p>
-            <p>Our evaluation tools have not kept up. Standard benchmarks score one model on one task and say little about coordination overhead, specialization, communication efficiency, or whether adding another agent helps at all. Failure analyses of multi-agent systems point the same way: recurring problems in specification, coordination, and verification are not surfaced by task-level scores.</p>
-            <p>The first two WMAC editions asked <em>how to make LLM-based agents collaborate</em>. In their discussion sessions, one question kept coming back and stayed open: <strong>how do we know a group of agents is actually working well together?</strong> This edition takes that question as its topic.</p>
-          </div>
-          <aside className={styles.questions}>
-            <h3>Three questions we want to make progress on</h3>
-            <ol>
-              <li><span>1</span><p><b>What</b> is worth measuring in a multi-agent or sub-agent system, beyond end-task success?</p></li>
-              <li><span>2</span><p><b>How</b> can it be measured reproducibly and comparably across systems?</p></li>
-              <li><span>3</span><p><b>When</b> do collectives outperform individuals, and when do they merely add cost?</p></li>
-            </ol>
-          </aside>
-        </div>
-        <div className={styles.disciplines}>
-          {['Machine learning', 'Multi-agent systems', 'Reinforcement learning', 'Economics', 'Cognitive science'].map(d => <span key={d}>{d}</span>)}
-        </div>
-        <div className={styles.newGrid}>
-          <div className={styles.newItem}><span>New this year</span><h3>Measurement as the theme</h3><p>The first two editions asked how to make agents collaborate. This one asks how to tell whether they do.</p></div>
-          <div className={styles.newItem}><span>New this year</span><h3>Breakout discussions</h3><p>Small groups around posted questions, added because past open-discussion sessions overflowed.</p></div>
-          <div className={styles.newItem}><span>Returning</span><h3>Live industry demos &amp; panel</h3><p>Deployed multi-agent systems shown live, plus the panel that drew the liveliest exchanges in both prior editions.</p></div>
-        </div>
-      </Section>
-
-      <Section id="topics" alt kicker="Call for papers" title="Topics of interest" sub="Submissions on the following topics are welcome, but not limited to them.">
+      <Section id="topics" kicker="Call for papers" title="Topics of interest" sub="Submissions on the following topics are welcome, but not limited to them.">
         <div className={styles.cards}>
           {TOPICS.map(([ico, h, p]) => (
             <article key={h} className={clsx(styles.card, styles.reveal)}><div className={styles.ico}>{ico}</div><h3>{h}</h3><p>{p}</p></article>
@@ -277,26 +338,26 @@ export default function CFP2027() {
         </div>
       </Section>
 
-      <Section id="speakers" kicker="Invited speakers & panelists"
-        title={<>Invited participants <small className={styles.tag}>Tentative</small></>}
-        sub={<><b>This list is tentative</b> and pending final confirmation of availability. Four will give invited talks. The rest join the panel and help moderate the breakout discussions. Talk assignments will be announced later.</>}>
-        <div className={clsx(styles.people, styles.speakers)}>
-          {people.speakers.map(p => <Person key={p.name} person={p} variant="speaker" />)}
-        </div>
+      <Section id="overview" alt title="The measurement gap">
+        <p className={styles.sub}>AI systems are increasingly teams of agents, yet most benchmarks score one model on one task. WMAC 2027 asks: <strong>how do we know a group of agents is working well together?</strong></p>
+        <ol className={styles.questions}>
+          <li><b>What</b> should we measure beyond task success?</li>
+          <li><b>How</b> can we measure it reproducibly across systems?</li>
+          <li><b>When</b> do collectives outperform individuals?</li>
+        </ol>
+      </Section>
+
+      <Section id="speakers" title={<>Invited participants <small className={styles.tag}>Tentative</small></>}>
+        <People list={people.speakers} />
       </Section>
 
       <Section id="schedule" alt kicker="Program" title="Proposed schedule" sub="A full day built for interaction. The final agenda will be aligned with the AAAI-27 conference timetable.">
-        <div className={styles.timeline}>
-          {SCHEDULE.map(([t, name, dur, kind, desc]) => (
-            <div key={t} className={clsx(styles.slot, kind && styles[kind])}>
-              <time>{t}</time>
-              <div><b>{name}</b><span>{dur}</span>{desc && <p>{desc}</p>}</div>
-            </div>
-          ))}
-        </div>
-        <ul className={styles.legend}>
-          {LEGEND.map(([k, label]) => <li key={k} className={styles[k]}>{label}</li>)}
-        </ul>
+        <svg className={styles.divider} viewBox="0 0 170 22" aria-hidden="true">
+          <circle cx="85" cy="11" r="7" /><circle cx="85" cy="11" r="2.6" />
+          <path d="M20 11H70M100 11H150" strokeDasharray="1 8" /><path d="M20 7V15M150 7V15" />
+        </svg>
+        <p className={styles.agendaDate}>Tuesday, February 23, 2027 · Montréal time (EST)<br />Speaker order is tentative.</p>
+        <Agenda />
       </Section>
 
       <Section id="dates" kicker="Timeline" title="Important dates">
@@ -331,10 +392,8 @@ export default function CFP2027() {
         </div>
       </Section>
 
-      <Section id="organizers" kicker="Team" title="Organizers" sub="Four of the five organizers ran previous WMAC editions. Shu chaired both, Geramifard and Marin co-organized both, and Zhang co-chaired 2026.">
-        <div className={clsx(styles.people, styles.orgs)}>
-          {people.organizers.map(p => <Person key={p.name} person={p} />)}
-        </div>
+      <Section id="organizers" title="Organizers">
+        <People list={people.organizers} />
       </Section>
 
       <Section id="series" alt kicker="The series" title="Third edition of WMAC" sub="The Workshop on Multi-Agent Collaboration at AAAI has drawn a growing community since 2025.">
