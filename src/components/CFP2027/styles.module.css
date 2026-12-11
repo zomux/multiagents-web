@@ -158,14 +158,8 @@
 .bioCenter { text-align: center; }
 
 /* ---------- schedule ---------- */
-.section[id='schedule'] { text-align: center; }
-.section[id='schedule'] .sub { margin-inline: auto; }
-.divider { display: block; width: 170px; margin: -14px auto 18px; fill: none; stroke: var(--line); stroke-width: 2.2; stroke-linecap: round; }
-.divider circle { stroke: var(--accent); }
-.divider circle + circle { fill: var(--accent); stroke: none; }
-.agendaDate { color: var(--muted); }
 .agenda {
-  list-style: none; margin: 26px auto 0; padding: 0; max-width: 900px; overflow: hidden; text-align: left;
+  list-style: none; margin: 0 auto; padding: 0; max-width: 900px; overflow: hidden; text-align: left;
   background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
 }
 .slot {
@@ -193,6 +187,12 @@
   display: block; width: max-content; margin-top: 5px; padding: 1px 10px; border-radius: 99px;
   background: var(--accent); color: var(--accent-ink); font: 700 12px/1.6 var(--font-display); letter-spacing: .05em; text-transform: uppercase;
 }
+
+/* ---------- accepted papers ---------- */
+.papers { list-style: none; margin: 28px 0 0; padding: 0; columns: 2; column-gap: 48px; }
+.papers li { break-inside: avoid; margin: 0; padding: 14px 0; border-top: 1px solid var(--line); }
+.papers li > a { display: block; font-weight: 600; line-height: 1.4; }
+.papers li > p { margin: 4px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
 
 /* ---------- dates ---------- */
 .dates { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative; margin-top: 36px; }
@@ -253,6 +253,7 @@ a.ed:hover { transform: translateY(-3px); box-shadow: var(--shadow); text-decora
   .credit { top: auto; bottom: 8px; right: 12px; }
   .speakers .person, .orgs .person { flex-basis: 100%; }
   .cards, .editions { grid-template-columns: 1fr; }
+  .papers { columns: 1; }
   .section { padding: 64px 0; }
   .hero { margin-bottom: 88px; }
   .countdown { padding: 16px 18px; }

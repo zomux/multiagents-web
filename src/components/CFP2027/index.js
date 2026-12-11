@@ -4,6 +4,7 @@ import Head from '@docusaurus/Head';
 import clsx from 'clsx';
 import styles from './styles.module.css';
 import people from './people.json';
+import papers from './papers.json';
 
 const OPENREVIEW = 'https://openreview.net/group?id=AAAI.org/2027/Workshop/WMAC';
 const DEMO_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfoHAuv6psEZlBpTCQIXwheP4iQVBC9Z_FzYxemmRX5bIvXYQ/viewform';
@@ -21,12 +22,13 @@ const EVENT_JSONLD = JSON.stringify({
 
 const SECTIONS = [
   ['overview', 'Overview'],
-  ['topics', 'Topics'],
   ['speakers', 'Speakers'],
   ['schedule', 'Schedule'],
-  ['dates', 'Dates'],
-  ['submit', 'Submit'],
   ['organizers', 'Organizers'],
+  ['papers', 'Papers'],
+  ['dates', 'Dates'],
+  ['topics', 'Topics'],
+  ['submit', 'Submit'],
   ['series', 'Past editions'],
   ['sponsors', 'Sponsors'],
 ];
@@ -272,9 +274,9 @@ function SectionNav({active}) {
   );
 }
 
-function Section({id, alt, kicker, title, sub, children}) {
+function Section({id, alt, label, kicker, title, sub, children}) {
   return (
-    <section id={id} className={clsx(styles.section, alt && styles.alt)}>
+    <section id={id} aria-label={label} className={clsx(styles.section, alt && styles.alt)}>
       <div className={styles.wrap}>
         {kicker && <p className={styles.kicker}>{kicker}</p>}
         {title && <h2 className={styles.h2}>{title}</h2>}
@@ -353,15 +355,7 @@ export default function CFP2027() {
         </div>
       </Section>
 
-      <Section id="topics" alt kicker="Call for papers" title="Topics of interest" sub="Submissions on the following topics are welcome, but not limited to them.">
-        <div className={styles.cards}>
-          {TOPICS.map(([ico, h, p]) => (
-            <article key={h} className={clsx(styles.card, styles.reveal)}><div className={styles.ico}>{ico}</div><h3>{h}</h3><p>{p}</p></article>
-          ))}
-        </div>
-      </Section>
-
-      <Section id="speakers" kicker="Invited speakers & panelists"
+      <Section id="speakers" alt kicker="Invited speakers & panelists"
         title={<>Invited participants <small className={styles.tag}>Tentative</small></>}
         sub={<><b>This list is tentative</b> and pending final confirmation of availability. Four will give invited talks. The rest join the panel and help moderate the breakout discussions. Talk assignments will be announced later.</>}>
         <div className={clsx(styles.people, styles.speakers)}>
@@ -369,22 +363,42 @@ export default function CFP2027() {
         </div>
       </Section>
 
-      <Section id="schedule" alt kicker="Program" title="Proposed schedule" sub="A full day built for interaction. The final agenda will be aligned with the AAAI-27 conference timetable.">
-        <svg className={styles.divider} viewBox="0 0 170 22" aria-hidden="true">
-          <circle cx="85" cy="11" r="7" /><circle cx="85" cy="11" r="2.6" />
-          <path d="M20 11H70M100 11H150" strokeDasharray="1 8" /><path d="M20 7V15M150 7V15" />
-        </svg>
-        <p className={styles.agendaDate}>Tuesday, February 23, 2027 · Montréal time (EST)<br />Speaker order is tentative.</p>
+      <Section id="schedule" label="Schedule">
         <Agenda />
       </Section>
 
-      <Section id="dates" kicker="Timeline" title="Important dates">
+      <Section id="organizers" alt kicker="Team" title="Organizers" sub="Four of the five organizers ran previous WMAC editions. Shu chaired both, Geramifard and Marin co-organized both, and Zhang co-chaired 2026.">
+        <div className={clsx(styles.people, styles.orgs)}>
+          {people.organizers.map(p => <Person key={p.name} person={p} />)}
+        </div>
+      </Section>
+
+      <Section id="papers" title="Accepted papers">
+        <ul className={styles.papers}>
+          {papers.map(p => (
+            <li key={p.id}>
+              <a href={`https://openreview.net/forum?id=${p.id}`} target="_blank" rel="noopener noreferrer">{p.title}</a>
+              <p>{p.authors}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section id="dates" alt kicker="Timeline" title="Important dates">
         <div className={styles.dates}>
           {DATES.map(([d, label, key]) => (
             <div key={d} className={clsx(styles.date, styles.reveal, key && styles.key)}><b>{d}</b><span>{label}</span></div>
           ))}
         </div>
         <p className={styles.note}>Dates follow the schedule set by the AAAI-27 workshop chairs and may change.</p>
+      </Section>
+
+      <Section id="topics" kicker="Call for papers" title="Topics of interest" sub="Submissions on the following topics are welcome, but not limited to them.">
+        <div className={styles.cards}>
+          {TOPICS.map(([ico, h, p]) => (
+            <article key={h} className={clsx(styles.card, styles.reveal)}><div className={styles.ico}>{ico}</div><h3>{h}</h3><p>{p}</p></article>
+          ))}
+        </div>
       </Section>
 
       <Section id="submit" alt kicker="Submission" title="Submission guidelines">
@@ -410,13 +424,7 @@ export default function CFP2027() {
         </div>
       </Section>
 
-      <Section id="organizers" kicker="Team" title="Organizers" sub="Four of the five organizers ran previous WMAC editions. Shu chaired both, Geramifard and Marin co-organized both, and Zhang co-chaired 2026.">
-        <div className={clsx(styles.people, styles.orgs)}>
-          {people.organizers.map(p => <Person key={p.name} person={p} />)}
-        </div>
-      </Section>
-
-      <Section id="series" alt kicker="The series" title="Third edition of WMAC" sub="The Workshop on Multi-Agent Collaboration at AAAI has drawn a growing community since 2025.">
+      <Section id="series" kicker="The series" title="Third edition of WMAC" sub="The Workshop on Multi-Agent Collaboration at AAAI has drawn a growing community since 2025.">
         <div className={styles.editions}>
           <Link className={clsx(styles.ed, styles.reveal)} to="/2025-agenda/"><span>AAAI-25 · Workshop · Philadelphia</span><h3>WMAC 2025</h3><div className={styles.nums}><p><b>33</b>submissions</p><p><b>178</b>registered</p></div></Link>
           <Link className={clsx(styles.ed, styles.reveal)} to="/2026/"><span>AAAI-26 · Bridge Program · Singapore</span><h3>WMAC 2026</h3><div className={styles.nums}><p><b>42</b>submissions</p><p><b>360</b>registered</p></div></Link>
@@ -424,7 +432,7 @@ export default function CFP2027() {
         </div>
       </Section>
 
-      <Section id="sponsors" kicker="Support" title="Sponsors" sub="We thank our sponsors for supporting WMAC 2027.">
+      <Section id="sponsors" alt kicker="Support" title="Sponsors" sub="We thank our sponsors for supporting WMAC 2027.">
         <div className={styles.sponsors}>
           <a className={styles.sponsor} href="https://www.salesforce.com/" target="_blank" rel="noopener noreferrer">
             <img src="/2027/salesforce.svg" alt="Salesforce" width="160" height="112" />

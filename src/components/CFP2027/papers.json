@@ -1,0 +1,152 @@
+[
+  {
+    "id": "D7ngmHXagQ",
+    "title": "A Cost Audit of Model Calls, Consensus and Review in an Open-Source Agent System",
+    "authors": "Aaron Shen, Alfred Shen"
+  },
+  {
+    "id": "EyWYPrfTyq",
+    "title": "A Persistent Partner Does Most of a Matchmaker's Job: Measuring Partnership Value in Communication-Limited Learning Collectives",
+    "authors": "Zimao Song"
+  },
+  {
+    "id": "BLmDV93mYI",
+    "title": "Agreement Is Not Execution: Measuring Plan Compliance of LLM Agents with Paired Counterfactual Probes",
+    "authors": "Yaroslav Pelekhov"
+  },
+  {
+    "id": "cSsib8ed8s",
+    "title": "Auditing the Winner: An Upper Bound on What Critic Disagreement Adds Beyond the Selector on SWE-Agent Trajectories",
+    "authors": "Joseph M. Morante Jr."
+  },
+  {
+    "id": "iRnt5PvnN2",
+    "title": "BattleCityBench: What Multi-Agent Scores Measure in a Tank Game, and How Many Games They Need",
+    "authors": "Zanwen Fu"
+  },
+  {
+    "id": "Zitn965vcS",
+    "title": "Beyond Error Correlation: Predicting Wrong Actions and Escalations in Multi-Agent Teams",
+    "authors": "Lloyd G. Greenwald"
+  },
+  {
+    "id": "ccsBMMcDZN",
+    "title": "Can a Measured Defection Rate Size a Group of LLM Copies?",
+    "authors": "Yufei Zhang"
+  },
+  {
+    "id": "a3obpohRMF",
+    "title": "Can Agents Compete as a Team? Benchmarking Long-Horizon Multi-Agent Collaboration with Realistic Contests",
+    "authors": "Yusen Zhang, Zhongzheng Sun, Selin Karaca, Raphael Shu, Peng Shi, Eugene Wu, Rui Zhang, Zhou Yu"
+  },
+  {
+    "id": "El1eMjdCoD",
+    "title": "Do Agents Know Who Is Right? Correctness Signals in Multi-Agent Deliberation and the Limits of Local Weight Editing",
+    "authors": "Takahito Tanimura, Kotaro Furuya"
+  },
+  {
+    "id": "R7O5qd9RUr",
+    "title": "Evaluating Activation Oracles as Multi-Agent Monitors for Collusion",
+    "authors": "Mudit Mangal, Hong Kiat Tan, Jorge Roldan, Alexander Olhava, Yosra Kazemi, Marcin Podhajski, Nicole Tang, My Chiffon Nguyen, Cedric Lam, Astha Mehta, Linh Le, David Williams-King"
+  },
+  {
+    "id": "9SCb90QCEk",
+    "title": "From Judge to Jury: How Many Independent Judges Is a Panel of Verifier Agents Worth?",
+    "authors": "Aaron Shen, Alfred Shen"
+  },
+  {
+    "id": "XQ5XViERe4",
+    "title": "Full Visibility Makes Agent Swarms Converge Prematurely",
+    "authors": "Xiaoyang Cao, Yanlong Liu, Xuan Jiang, Ao Qu, Sraavya Sambara, Mian Wu, Yanchen Liu, Yuhan Tang, Awad Abdelhalim, Jinhua Zhao, Paul Pu Liang, Michiel A. Bakker"
+  },
+  {
+    "id": "sjMgCR0AhB",
+    "title": "Gradual or Sudden: Forecasting the Onset of Specialization in Agent Collectives",
+    "authors": "Maximilian Puelma Touzel"
+  },
+  {
+    "id": "eM86lFZFp0",
+    "title": "Is the Team Worth the Tokens? Budget-Matched Experiments with LLM Agents",
+    "authors": "Ishan K Singavarapu, Manish Bhatt"
+  },
+  {
+    "id": "jKYIyfaiIg",
+    "title": "Large-Scale Impact of Agentic Interaction on Language and Group Formation: An Empirical Study of Moltbook",
+    "authors": "Neeley Pate, Cameron Johnson, Arslan Basharat"
+  },
+  {
+    "id": "nEerWW7Vo9",
+    "title": "LLM Pricing Agents under Dynamic Demand: Collusion and Oversight",
+    "authors": "Yike Chen, Yuxin Xiao"
+  },
+  {
+    "id": "ujc2CzEoJh",
+    "title": "Local-to-Global Coherence in Multi-Agent Systems: What a Smarter LLM Cannot Fix",
+    "authors": "Xin Heng"
+  },
+  {
+    "id": "IrhnIrXdiJ",
+    "title": "Measuring What Audits Miss in 100+ Simulated AI Companies of People and Agents",
+    "authors": "Linh Le, My Chiffon Nguyen, Karan Verma, Yosra Kazemi, Melanie Bui, Rishika Bansal, David Williams-King"
+  },
+  {
+    "id": "VxWSu5I0Q2",
+    "title": "Mirroring the Review Board: Institutional Isomorphism and Bounded Reliance in Multi-Agent Enterprise Compliance",
+    "authors": "Junwei Li"
+  },
+  {
+    "id": "TyVxwMSiBH",
+    "title": "MsgBench: A Message Credit Assignment Benchmark for Multi-Agent LLMs",
+    "authors": "Hekai Cheng, Sin-Han Lin, Tingwei Chi, HungJui Chen, PeiHan Tsao, Shih-wei Liao"
+  },
+  {
+    "id": "nnOuL4M5b8",
+    "title": "Outcome-Bound Trust: Falsifiable Claims as a Security Primitive for Memory in Agent-to-Agent AI Systems",
+    "authors": "Pritom Bhowmik"
+  },
+  {
+    "id": "UBJvK0Zsj2",
+    "title": "Polyphonic Agents: Scaling Multi-Agent Automated Discovery with Directive Divergence and Selective Convergence",
+    "authors": "Yihong Tang, Guilong Li, Chunwei Yang, Fengjie Liang, Junlin He, Ao Qu, Weipeng Deng, Dingyi Zhuang, Zihan Wang, Chuanyang Jin, Haolun Wu, Tong Nie, Sicong Jiang, Yu Tang, Bang Liu, Lijun Sun, Issam H. Laradji, Spandana Gella"
+  },
+  {
+    "id": "0Q7Nm7BiTA",
+    "title": "Recovering Behaviourally Sufficient Rewards in Multi-Agent Systems",
+    "authors": "Elena Lickel, Anisoara Calinescu, Michael J. Wooldridge"
+  },
+  {
+    "id": "ehmAKVIaev",
+    "title": "Secrets in the Workspace: Training-Free White-Box Audits of Colluding Agents",
+    "authors": "Jorge Roldan, Hong Kiat Tan, Mudit Mangal, Alexander Olhava, Yosra Kazemi, Marcin Podhajski, Nicole Tang, My Chiffon Nguyen, Cedric Lam, Astha Mehta, Linh Le, David Williams-King"
+  },
+  {
+    "id": "OiOgjjXlJK",
+    "title": "Shared Bias Limits What Language Model Teams Add",
+    "authors": "Xiang Fu"
+  },
+  {
+    "id": "zIqs4WkBUQ",
+    "title": "Strategic Algorithmic Monoculture: Experimental Evidence from Coordination Games",
+    "authors": "Gonzalo Ballestero, Hadi Hosseini, Samarth Khanna, Ran I Shorrer"
+  },
+  {
+    "id": "0TPBjb8FoW",
+    "title": "Talked or Told? What Action-Dependence Metrics Measure about Coordinating LLM Agents",
+    "authors": "Yosra Kazemi, Melanie Bui, My Chiffon Nguyen, Karan Verma, Linh Le, Hong Kiat Tan, David Williams-King"
+  },
+  {
+    "id": "pQVNUnFlf3",
+    "title": "The Right Patch Is Already in the Pool: The Verification Bottleneck in Multi-Agent Coding",
+    "authors": "Yuxiang Wei, Sherry Ruan, Tianshi Li, Jonas Mueller"
+  },
+  {
+    "id": "pMtb5ar5TD",
+    "title": "Tracing Failures to the Decisive Step in Multi-Agent LLM Systems",
+    "authors": "Md Nakhla Rafi, Md Ahasanuzzaman, Dong Jae Kim, Zhijie Wang, Tse-Hsun Chen"
+  },
+  {
+    "id": "OCDaRh4d9l",
+    "title": "What Must LLM Agents Communicate? From Information Loss to Communication Failures",
+    "authors": "Yi-Yun Chu, Xiaobin Shen"
+  }
+]
