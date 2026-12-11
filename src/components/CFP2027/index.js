@@ -47,7 +47,7 @@ const TOPICS = [
   ['🚀', 'Applications', 'Case studies of collective performance, successful or not.'],
 ];
 
-/* Accepted industry demos, 15 minutes each. `org` picks a logo from LOGOS when known. */
+/* Accepted industry demos, sharing one 45-minute session (no split set yet). `org` picks a logo from LOGOS when known. */
 const DEMOS = [{title: 'AgentCore Memory', org: 'Amazon Web Services'}, {title: 'MonopolyBench'}];
 
 /* [start, title, minutes, kind, detail]. The detail is the speaker's name for a
@@ -63,12 +63,12 @@ const SCHEDULE = [
   ['11:30', 'Poster session', 60, 'poster', '20 posters.'],
   ['12:30', 'Lunch break', 90, 'brk', 'lunch'],
   ['14:00', 'Breakout discussions', 45, 'hl', 'Small groups around posted questions: what to measure, how to compare systems, how to evaluate human–agent teams. Each group reports back.'],
-  ['14:45', 'Industry demo session', 30, 'hl', DEMOS],
-  ['15:15', 'Coffee break', 20, 'brk', 'coffee'],
-  ['15:35', 'Invited talk 3', 45, 'talk', 'Joel Z. Leibo'],
-  ['16:20', 'Invited talk 4', 45, 'talk', 'Bo An'],
-  ['17:05', 'Panel discussion', 45, 'panel'],
-  ['17:50', 'Awards & closing', 10, '', 'Organizers'],
+  ['14:45', 'Industry demo session', 45, 'hl', DEMOS],
+  ['15:30', 'Coffee break', 20, 'brk', 'coffee'],
+  ['15:50', 'Invited talk 3', 45, 'talk', 'Joel Z. Leibo'],
+  ['16:35', 'Invited talk 4', 45, 'talk', 'Bo An'],
+  ['17:20', 'Panel discussion', 45, 'panel'],
+  ['18:05', 'Awards & closing', 10, '', 'Organizers'],
 ];
 
 /* Start time plus a length in minutes, as HH:MM. */
@@ -131,9 +131,8 @@ function SlotBody({start, name, kind, detail}) {
       <>
         <h3>{name}</h3>
         <ol className={clsx(styles.timed, styles.demos)}>
-          {DEMOS.map(({title, org}, i) => (
+          {DEMOS.map(({title, org}) => (
             <li key={title}>
-              <time>{endTime(start, i * 15)}</time>
               <span>{org && <img src={`/2027/${LOGOS[org][0]}`} alt={org} style={{height: LOGOS[org][1]}} loading="lazy" />}{title}</span>
             </li>
           ))}

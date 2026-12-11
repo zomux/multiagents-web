@@ -163,8 +163,7 @@
 .slot.poster, .slot.hl { background: color-mix(in srgb, var(--teal) 10%, var(--surface)); }
 .timed { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 7px; }
 .timed li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); column-gap: 10px; margin: 0; color: var(--muted); font-size: 15px; }
-.demos li { align-items: center; color: var(--ink); }
-.demos time { color: var(--muted); }
+.demos li { grid-template-columns: minmax(0, 1fr); color: var(--ink); }
 .demos span { display: inline-flex; align-items: center; gap: 10px; }
 .timed time { font-weight: 600; font-variant-numeric: tabular-nums; }
 .slot.brk { background: color-mix(in srgb, var(--gold) 15%, var(--surface)); padding-block: 11px; }
