@@ -64,17 +64,6 @@
   color: #dbe7f0; font-size: 11px; opacity: .85; text-shadow: 0 1px 3px rgba(0,0,0,.6);
 }
 
-.cta { display: flex; gap: 12px; flex-wrap: wrap; }
-.cta.center { justify-content: center; margin-top: 36px; }
-.btn {
-  display: inline-block; padding: 12px 22px; border-radius: 10px; border: 1px solid var(--line);
-  background: var(--surface); color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; transition: .15s;
-}
-.btn:hover { transform: translateY(-1px); box-shadow: var(--shadow); text-decoration: none; color: var(--ink); }
-.btn.primary { background: #3cc0d6; color: #06202b; border-color: transparent; }
-.btn.primary:hover { color: #06202b; background: #58cde0; }
-.btn.ghost { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.35); color: #fff; }
-.btn.ghost:hover { color: #fff; background: rgba(255,255,255,.16); }
 
 .countdownWrap { position: relative; z-index: 2; width: 100%; max-width: 1120px; margin: 16px auto 0; padding-inline: clamp(16px, 3vw, 36px); transform: translateY(50%); }
 .countdown {

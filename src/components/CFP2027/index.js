@@ -6,7 +6,6 @@ import styles from './styles.module.css';
 import people from './people.json';
 import papers from './papers.json';
 
-const OPENREVIEW = 'https://openreview.net/group?id=AAAI.org/2027/Workshop/WMAC';
 const DESCRIPTION = 'WMAC 2027: an AAAI-27 workshop on measuring collective intelligence in multi-agent and sub-agent systems. Montréal, February 23, 2027.';
 const EVENT_JSONLD = JSON.stringify({
   '@context': 'https://schema.org',
@@ -30,12 +29,6 @@ const SECTIONS = [
   ['dates', 'Dates'],
   ['submit', 'Submit'],
   ['sponsors', 'Sponsors'],
-];
-
-const MILESTONES = [
-  ['Submissions due', 'November 20, 2026 · 23:59 AoE', '2026-11-20T23:59:00-12:00'],
-  ['Notifications', 'December 10, 2026', '2026-12-10T23:59:00-12:00'],
-  ['Workshop begins', 'February 23, 2027', '2027-02-23T08:30:00-05:00'],
 ];
 
 const TOPICS = [
@@ -277,28 +270,25 @@ function useNetworkCanvas(ref) {
   }, [ref]);
 }
 
+/* The workshop opens at 08:30 in Montréal (EST) on the workshop day. */
+const WORKSHOP_START = Date.parse('2027-02-23T08:30:00-05:00');
+
 function Countdown() {
-  const [state, setState] = useState(null);
+  const [ms, setMs] = useState(null);
   useEffect(() => {
-    const tick = () => {
-      const now = Date.now();
-      const m = MILESTONES.find(x => new Date(x[2]) > now);
-      if (!m) { setState({done: true}); return; }
-      const ms = new Date(m[2]) - now;
-      setState({label: m[0], date: m[1], d: Math.floor(ms / 864e5), h: Math.floor(ms / 36e5) % 24, m: Math.floor(ms / 6e4) % 60});
-    };
+    const tick = () => setMs(WORKSHOP_START - Date.now());
     tick();
     const id = setInterval(tick, 30000);
     return () => clearInterval(id);
   }, []);
-  if (state && state.done) return null;
-  const s = state || {label: 'Submissions due', date: 'November 20, 2026 · 23:59 AoE', d: '–', h: '–', m: '–'};
+  if (ms !== null && ms <= 0) return null;
+  const units = [['days', Math.floor(ms / 864e5)], ['hours', Math.floor(ms / 36e5) % 24], ['min', Math.floor(ms / 6e4) % 60]];
   return (
     <div className={styles.countdownWrap}>
-      <div className={styles.countdown} aria-live="polite">
-        <div><span>{s.label}</span><b>{s.date}</b></div>
+      <div className={styles.countdown}>
+        <div><span>Workshop</span><b>February 23, 2027</b></div>
         <div className={styles.cdUnits}>
-          <p><b>{s.d}</b>days</p><p><b>{s.h}</b>hours</p><p><b>{s.m}</b>min</p>
+          {units.map(([unit, n]) => <p key={unit}><b>{ms === null ? '–' : n}</b>{unit}</p>)}
         </div>
       </div>
     </div>
@@ -319,10 +309,6 @@ function Hero() {
             <li><svg viewBox="0 0 24 24"><path d="M7 2v3M17 2v3M3 9h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>Tuesday, February 23, 2027 <small>(one-day workshop)</small></li>
             <li><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Montréal, Canada · co-located with AAAI-27</li>
           </ul>
-          <div className={styles.cta}>
-            <Link className={clsx(styles.btn, styles.primary)} href={OPENREVIEW}>Submit on OpenReview <span aria-hidden="true">↗</span></Link>
-            <a className={clsx(styles.btn, styles.ghost)} href="#dates">Important dates</a>
-          </div>
         </div>
       </div>
       <span className={styles.credit}>Palais des congrès de Montréal · AAAI-27 venue</span>
