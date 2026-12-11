@@ -394,7 +394,7 @@ export default function CFP2027() {
       </Section>
 
       <Section id="organizers" title="Organizers">
-        <div className={styles.people}>
+        <div className={clsx(styles.people, styles.organizers)}>
           {people.organizers.map(({bio, ...p}) => <Person key={p.name} person={p} />)}
         </div>
       </Section>

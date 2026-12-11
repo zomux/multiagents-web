@@ -127,6 +127,15 @@
 .affs img { width: auto; max-width: 180px; object-fit: contain; }
 :global([data-theme='dark']) :is(.affs, .demos) img { background: #fff; padding: 3px 6px; border-radius: 6px; box-sizing: content-box; }
 .bio { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.5; }
+/* Organizers: small portrait cards, all five in one row on desktop. */
+.organizers { --cols: 5; --gap: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); }
+.organizers .person { flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)); min-width: 0; flex-direction: column; gap: 10px; padding: 16px 10px 12px; text-align: center; }
+.organizers .person > img, .organizers .initials { width: 84px; height: 84px; }
+.organizers .person h3 { font-size: 16px; }
+.organizers .affs { justify-content: center; gap: 6px 12px; margin: 8px 0 0; font-size: 13px; }
+.organizers .person > div:last-child { width: 100%; }
+.organizers .affs img { max-height: 28px; max-width: min(150px, calc(100% - 12px)); }
+@media (max-width: 1200px) { .organizers { --cols: 3; } }
 
 /* ---------- schedule ---------- */
 .agenda {
@@ -229,6 +238,7 @@ a.ed:hover { transform: translateY(-3px); box-shadow: var(--shadow); text-decora
   .section { padding: 36px 0; }
   .person { gap: 14px; padding: 10px 12px; }
   .person > img, .initials { width: 88px; height: 88px; }
+  .organizers { --cols: 2; --gap: 10px; }
   .dates { grid-template-columns: 1fr; }
   .date { padding: 0 0 22px 36px; text-align: left; }
   .date:last-child { padding-bottom: 0; }
