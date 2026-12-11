@@ -179,7 +179,7 @@ const LOGOS = {
   'Apple': ['logos/apple.svg', 28],
   'Columbia University': ['logos/columbia.svg', 28],
   'EPFL': ['logos/epfl.svg', 32],
-  'Google DeepMind': ['logos/deepmind.svg', 17],
+  'Google DeepMind': ['logos/deepmind.png', 28],
   "King's College London": ['logos/kcl.svg', 34],
   'LinkedIn': ['logos/linkedin.svg', 28],
   'Microsoft': ['logos/microsoft.svg', 26],
@@ -190,7 +190,8 @@ const LOGOS = {
   'Thomson Reuters Labs': ['logos/thomson-reuters.svg', 22],
   'Université de Montréal': ['logos/udem.svg', 19],
   'University of British Columbia': ['logos/ubc.svg', 32],
-  'University of Toronto': ['logos/toronto.svg', 34],
+  'University of Toronto': ['logos/toronto.png', 48],
+  'Vector Institute': ['logos/vector.png', 48],
   'University of Washington': ['logos/uw.svg', 28],
   'University of Waterloo': ['logos/waterloo.png', 40],
 };
