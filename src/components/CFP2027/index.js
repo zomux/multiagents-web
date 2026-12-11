@@ -124,8 +124,7 @@ function SlotBody({start, name, kind, detail}) {
     return (
       <>
         <h3>{name}</h3>
-        <p>{panel.map(x => x.name).join(', ')}</p>
-        <div className={styles.faces}>{panel.map(x => <Avatar key={x.name} person={x} />)}</div>
+        <ul className={styles.faces}>{panel.map(x => <li key={x.name}><Avatar person={x} />{x.name}</li>)}</ul>
       </>
     );
   }
