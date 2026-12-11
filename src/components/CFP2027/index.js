@@ -7,7 +7,6 @@ import people from './people.json';
 import papers from './papers.json';
 
 const OPENREVIEW = 'https://openreview.net/group?id=AAAI.org/2027/Workshop/WMAC';
-const DEMO_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfoHAuv6psEZlBpTCQIXwheP4iQVBC9Z_FzYxemmRX5bIvXYQ/viewform';
 const DESCRIPTION = 'WMAC 2027: an AAAI-27 workshop on measuring collective intelligence in multi-agent and sub-agent systems. Montréal, February 23, 2027.';
 const EVENT_JSONLD = JSON.stringify({
   '@context': 'https://schema.org',
@@ -21,11 +20,11 @@ const EVENT_JSONLD = JSON.stringify({
 });
 
 const SECTIONS = [
-  ['overview', 'Overview'],
   ['speakers', 'Speakers'],
   ['schedule', 'Schedule'],
   ['organizers', 'Organizers'],
   ['papers', 'Papers'],
+  ['overview', 'Overview'],
   ['dates', 'Dates'],
   ['topics', 'Topics'],
   ['submit', 'Submit'],
@@ -40,12 +39,12 @@ const MILESTONES = [
 ];
 
 const TOPICS = [
-  ['📏', 'Metrics & evaluation methodologies', 'New metrics for coordination quality, communication efficiency, specialization, and robustness in agent teams. Extending single-agent frameworks such as AgentBoard, and multi-agent arenas such as LLMArena, to measure collective behavior.'],
-  ['🧪', 'Benchmarks, environments & simulations', 'Controlled environments where collective behavior can be studied reproducibly, including negotiation and social settings, and benchmarks that score collaboration and competition directly.'],
-  ['∑', 'Foundations & theories', 'Formal definitions and scaling laws for collective intelligence, with connections to how it has been studied in biological and economic systems.'],
-  ['🌳', 'Hierarchical & sub-agent architectures', 'Measurement questions specific to planner–executor and manager–worker structures, where performance is attributable to no single component.'],
-  ['🤝', 'Human–agent collectives', 'Evaluation of mixed human–AI teams and collective decision making.'],
-  ['🚀', 'Applications', 'Case studies from software engineering, scientific discovery, robotics, healthcare, and economics where collective performance was measured, successfully or not.'],
+  ['📏', 'Metrics & evaluation methodologies', 'Coordination, communication efficiency, specialization, and robustness.'],
+  ['🧪', 'Benchmarks, environments & simulations', 'Reproducible tests of collaboration and competition.'],
+  ['∑', 'Foundations & theories', 'Definitions and scaling laws for collective intelligence.'],
+  ['🌳', 'Hierarchical & sub-agent architectures', 'Measuring planner–executor and manager–worker systems.'],
+  ['🤝', 'Human–agent collectives', 'Mixed human–AI teams and collective decisions.'],
+  ['🚀', 'Applications', 'Case studies of collective performance, successful or not.'],
 ];
 
 /* [start, title, minutes, kind, detail]. The detail is the speaker's name for a
@@ -65,8 +64,8 @@ const SCHEDULE = [
   ['15:30', 'Coffee break', 20, 'brk', 'coffee'],
   ['15:50', 'Invited talk 3', 45, 'talk', 'Joel Z. Leibo'],
   ['16:35', 'Invited talk 4', 45, 'talk', 'Bo An'],
-  ['17:20', 'Panel discussion', 30, 'panel'],
-  ['17:50', 'Awards & closing', 10, '', 'Organizers'],
+  ['17:20', 'Panel discussion', 45, 'panel'],
+  ['18:05', 'Awards & closing', 10, '', 'Organizers'],
 ];
 
 /* Start time plus a length in minutes, as HH:MM. */
@@ -300,26 +299,25 @@ function Section({id, alt, label, kicker, title, sub, children}) {
   );
 }
 
-function Person({person, variant}) {
+function Person({person}) {
   const face = person.image
-    ? <img src={`/2027/${person.image}.webp`} alt={person.name} loading="lazy" width="132" height="132" />
-    : <div className={styles.initials} role="img" aria-label={person.name}>{initials(person.name)}</div>;
-  const link = (el) => person.url
-    ? <a href={person.url} target="_blank" rel="noopener noreferrer" className={styles.personLink} aria-label={`${person.name} homepage`}>{el}</a>
-    : el;
+    ? <img src={`/2027/${person.image}.webp`} alt="" loading="lazy" width="72" height="72" />
+    : <div className={styles.initials} aria-hidden="true">{initials(person.name)}</div>;
   return (
-    <article className={clsx(styles.person, styles.reveal)}>
-      {link(face)}
-      <h3>{link(person.name)}</h3>
-      <p className={styles.aff}>{person.affiliation}{person.role && <> · {person.role}</>}</p>
-      <p className={clsx(styles.bio, variant === 'speaker' && styles.bioCenter)}>{person.bio}</p>
+    <article className={styles.person}>
+      {face}
+      <div>
+        <h3>{person.url ? <a href={person.url} target="_blank" rel="noopener noreferrer" className={styles.personLink}>{person.name}</a> : person.name}</h3>
+        <p className={styles.aff}>{person.affiliation}{person.role && <> · {person.role}</>}</p>
+        <p className={styles.bio}>{person.bio}</p>
+      </div>
     </article>
   );
 }
 
 export default function CFP2027() {
   const root = useRef(null);
-  const [active, setActive] = useState('overview');
+  const [active, setActive] = useState('speakers');
   const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
@@ -342,51 +340,23 @@ export default function CFP2027() {
       <Hero />
       <SectionNav active={active} />
 
-      <Section id="overview" kicker="Overview" title="The measurement gap">
-        <div className={styles.twoCol}>
-          <div className={styles.prose}>
-            <p>Modern agent deployments rarely consist of a single model. A coding assistant delegates to sub-agents for retrieval, editing, and verification; research prototypes organize dozens of agents into societies that negotiate and trade; and most real systems keep humans in the loop. How well these pieces work together decides how well the system works.</p>
-            <p>Our evaluation tools have not kept up. Standard benchmarks score one model on one task and say little about coordination overhead, specialization, communication efficiency, or whether adding another agent helps at all. Failure analyses of multi-agent systems point the same way: recurring problems in specification, coordination, and verification are not surfaced by task-level scores.</p>
-            <p>The first two WMAC editions asked <em>how to make LLM-based agents collaborate</em>. In their discussion sessions, one question kept coming back and stayed open: <strong>how do we know a group of agents is actually working well together?</strong> This edition takes that question as its topic.</p>
-          </div>
-          <aside className={styles.questions}>
-            <h3>Three questions we want to make progress on</h3>
-            <ol>
-              <li><span>1</span><p><b>What</b> is worth measuring in a multi-agent or sub-agent system, beyond end-task success?</p></li>
-              <li><span>2</span><p><b>How</b> can it be measured reproducibly and comparably across systems?</p></li>
-              <li><span>3</span><p><b>When</b> do collectives outperform individuals, and when do they merely add cost?</p></li>
-            </ol>
-          </aside>
-        </div>
-        <div className={styles.disciplines}>
-          {['Machine learning', 'Multi-agent systems', 'Reinforcement learning', 'Economics', 'Cognitive science'].map(d => <span key={d}>{d}</span>)}
-        </div>
-        <div className={styles.newGrid}>
-          <div className={styles.newItem}><span>New this year</span><h3>Measurement as the theme</h3><p>The first two editions asked how to make agents collaborate. This one asks how to tell whether they do.</p></div>
-          <div className={styles.newItem}><span>New this year</span><h3>Breakout discussions</h3><p>Small groups around posted questions, added because past open-discussion sessions overflowed.</p></div>
-          <div className={styles.newItem}><span>Returning</span><h3>Live industry demos &amp; panel</h3><p>Deployed multi-agent systems shown live, plus the panel that drew the liveliest exchanges in both prior editions.</p></div>
+      <Section id="speakers" title="Invited Participants (Tentative)">
+        <div className={styles.people}>
+          {people.speakers.map(({role, ...p}) => <Person key={p.name} person={p} />)}
         </div>
       </Section>
 
-      <Section id="speakers" alt kicker="Invited speakers & panelists"
-        title={<>Invited participants <small className={styles.tag}>Tentative</small></>}
-        sub={<><b>This list is tentative</b> and pending final confirmation of availability. Four will give invited talks. The rest join the panel and help moderate the breakout discussions. Talk assignments will be announced later.</>}>
-        <div className={clsx(styles.people, styles.speakers)}>
-          {people.speakers.map(p => <Person key={p.name} person={p} variant="speaker" />)}
-        </div>
-      </Section>
-
-      <Section id="schedule" label="Schedule">
+      <Section id="schedule" alt label="Schedule">
         <Agenda />
       </Section>
 
-      <Section id="organizers" alt kicker="Team" title="Organizers" sub="Four of the five organizers ran previous WMAC editions. Shu chaired both, Geramifard and Marin co-organized both, and Zhang co-chaired 2026.">
-        <div className={clsx(styles.people, styles.orgs)}>
+      <Section id="organizers" title="Organizers">
+        <div className={styles.people}>
           {people.organizers.map(p => <Person key={p.name} person={p} />)}
         </div>
       </Section>
 
-      <Section id="papers" title="Accepted papers">
+      <Section id="papers" alt title="Accepted papers">
         <ol className={styles.papers}>
           {papers.map((p, i) => (
             <li key={p.id}>
@@ -398,6 +368,19 @@ export default function CFP2027() {
         </ol>
       </Section>
 
+      <Section id="overview" title="The measurement gap">
+        <div className={styles.twoCol}>
+          <p>Real systems now run on teams of agents, often with people in the loop. Standard benchmarks still score one model on one task, so they miss coordination cost, specialization, and whether adding an agent helps at all. WMAC 2027 asks: <strong>how do we know a group of agents is working well together?</strong></p>
+          <aside className={styles.questions}>
+            <ol>
+              <li><span>1</span><p><b>What</b> should we measure beyond task success?</p></li>
+              <li><span>2</span><p><b>How</b> can we measure it reproducibly?</p></li>
+              <li><span>3</span><p><b>When</b> do collectives beat individuals?</p></li>
+            </ol>
+          </aside>
+        </div>
+      </Section>
+
       <Section id="dates" alt title="Important dates">
         <div className={styles.dates}>
           {DATES.map(([d, label, done]) => (
@@ -406,7 +389,7 @@ export default function CFP2027() {
         </div>
       </Section>
 
-      <Section id="topics" kicker="Call for papers" title="Topics of interest" sub="Submissions on the following topics are welcome, but not limited to them.">
+      <Section id="topics" title="Topics of interest">
         <div className={styles.cards}>
           {TOPICS.map(([ico, h, p]) => (
             <article key={h} className={clsx(styles.card, styles.reveal)}><div className={styles.ico}>{ico}</div><h3>{h}</h3><p>{p}</p></article>
@@ -414,30 +397,16 @@ export default function CFP2027() {
         </div>
       </Section>
 
-      <Section id="submit" alt kicker="Submission" title="Submission guidelines">
-        <div className={styles.twoCol}>
-          <div className={styles.tracks}>
-            <div className={styles.track}><h3>Full papers</h3><p className={styles.big}>up to 8 pages</p><p>Original research on measuring collective intelligence in agentic systems.</p></div>
-            <div className={styles.track}><h3>Short, demo &amp; position papers</h3><p className={styles.big}>up to 4 pages</p><p>Early results, system demos, case studies, and position statements.</p></div>
-            <p className={styles.note}>Page counts exclude references and appendices. All papers use the AAAI-27 format.</p>
-          </div>
-          <ul className={styles.checks}>
-            <li><b>Format: AAAI-27.</b> Use the official <Link href="https://aaai.org/authorkit27/">AAAI-27 Author Kit</Link>, anonymized for review.</li>
-            <li><b>Page limits cover the main text only.</b> References and appendices do not count and are unlimited. Reviewers are not required to read the appendix, so the main paper should stand on its own.</li>
-            <li><b>Non-archival.</b> Presenting here does not prevent publishing elsewhere.</li>
-            <li><b>Double-blind review</b> on OpenReview, with three reviews per paper.</li>
-            <li><b>Best Student Paper Award</b> for master's and PhD students.</li>
-            <li>Expected: 40–50 submissions, roughly 15–20 accepted. Three oral talks, the rest posters, each with a short lightning pitch.</li>
-            <li><b>Industry demos.</b> Teams with deployed multi-agent systems can <Link href={DEMO_FORM}>apply for a live demo slot</Link> by November 30. Presenters must attend in person and should prepare a recorded fallback.</li>
-          </ul>
-        </div>
-        <div className={clsx(styles.cta, styles.center)}>
-          <Link className={clsx(styles.btn, styles.primary)} href={OPENREVIEW}>Submit your paper on OpenReview <span aria-hidden="true">↗</span></Link>
-          <Link className={styles.btn} href={DEMO_FORM}>Apply for an industry demo <span aria-hidden="true">↗</span></Link>
-        </div>
+      <Section id="submit" alt title="Submission guidelines">
+        <ul className={styles.checks}>
+          <li><b>Format:</b> the <Link href="https://aaai.org/authorkit27/">AAAI-27 Author Kit</Link>, anonymized, with double-blind review on OpenReview.</li>
+          <li><b>Full papers:</b> up to 8 pages. <b>Short, demo, and position papers:</b> up to 4. References and appendices don't count.</li>
+          <li><b>Non-archival:</b> you can still publish elsewhere.</li>
+          <li><b>Best Student Paper Award</b> for master's and PhD students.</li>
+        </ul>
       </Section>
 
-      <Section id="series" kicker="The series" title="Third edition of WMAC" sub="The Workshop on Multi-Agent Collaboration at AAAI has drawn a growing community since 2025.">
+      <Section id="series" title="Third edition of WMAC">
         <div className={styles.editions}>
           <Link className={clsx(styles.ed, styles.reveal)} to="/2025-agenda/"><span>AAAI-25 · Workshop · Philadelphia</span><h3>WMAC 2025</h3><div className={styles.nums}><p><b>33</b>submissions</p><p><b>178</b>registered</p></div></Link>
           <Link className={clsx(styles.ed, styles.reveal)} to="/2026/"><span>AAAI-26 · Bridge Program · Singapore</span><h3>WMAC 2026</h3><div className={styles.nums}><p><b>42</b>submissions</p><p><b>360</b>registered</p></div></Link>
@@ -445,7 +414,7 @@ export default function CFP2027() {
         </div>
       </Section>
 
-      <Section id="sponsors" alt kicker="Support" title="Sponsors" sub="We thank our sponsors for supporting WMAC 2027.">
+      <Section id="sponsors" alt title="Sponsors">
         <div className={styles.sponsors}>
           <a className={styles.sponsor} href="https://www.salesforce.com/" target="_blank" rel="noopener noreferrer">
             <img src="/2027/salesforce.svg" alt="Salesforce" width="160" height="112" />
