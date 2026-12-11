@@ -46,27 +46,111 @@ const TOPICS = [
   ['🚀', 'Applications', 'Case studies from software engineering, scientific discovery, robotics, healthcare, and economics where collective performance was measured, successfully or not.'],
 ];
 
+/* [start, title, minutes, kind, detail]. The detail is the speaker's name for a
+   talk (Aaron Courville can only do mornings), the icon for a break, and a short
+   description otherwise. Talk order is a placeholder until it is decided. */
 const SCHEDULE = [
-  ['08:30', 'Opening remarks', '5 min'],
-  ['08:35', 'Invited talk 1', '45 min', 'talk'],
-  ['09:20', 'Oral presentation 1', '20 min', 'oral'],
-  ['09:40', 'Coffee break', '20 min', 'brk'],
-  ['10:00', 'Invited talk 2', '45 min', 'talk'],
-  ['10:45', 'Lightning talks', '15 min', 'oral'],
-  ['11:00', 'Poster session', '60 min', 'poster'],
-  ['12:00', 'Lunch break', '90 min', 'brk'],
-  ['13:30', 'Breakout discussions', '45 min', 'hl', 'Small groups around posted questions: what to measure, how to compare systems, how to evaluate human–agent teams. Each group reports back.'],
-  ['14:15', 'Industry demo session', '45 min', 'hl', 'Live walkthroughs of deployed multi-agent systems, with questions mid-demo.'],
-  ['15:00', 'Coffee break', '20 min', 'brk'],
-  ['15:20', 'Invited talk 3', '45 min', 'talk'],
-  ['16:05', 'Oral presentation 2', '20 min', 'oral'],
-  ['16:25', 'Invited talk 4', '45 min', 'talk'],
-  ['17:10', 'Oral presentation 3', '20 min', 'oral'],
-  ['17:30', 'Panel discussion', '45 min', 'panel'],
-  ['18:15', 'Awards & closing', '10 min'],
+  ['08:30', 'Opening remarks', 5, '', 'Organizers'],
+  ['08:35', 'Invited talk 1', 45, 'talk', 'Aaron Courville'],
+  ['09:20', 'Oral presentation 1', 20, 'oral'],
+  ['09:40', 'Coffee break', 20, 'brk', 'coffee'],
+  ['10:00', 'Invited talk 2', 45, 'talk', 'Zhijing Jin'],
+  ['10:45', 'Lightning talks', 15, 'oral'],
+  ['11:00', 'Poster session', 60, 'poster'],
+  ['12:00', 'Lunch break', 90, 'brk', 'lunch'],
+  ['13:30', 'Breakout discussions', 45, 'hl', 'Small groups around posted questions: what to measure, how to compare systems, how to evaluate human–agent teams. Each group reports back.'],
+  ['14:15', 'Industry demo session', 45, 'hl', 'Live walkthroughs of deployed multi-agent systems, with questions mid-demo.'],
+  ['15:00', 'Coffee break', 20, 'brk', 'coffee'],
+  ['15:20', 'Invited talk 3', 45, 'talk', 'Joel Z. Leibo'],
+  ['16:05', 'Oral presentation 2', 20, 'oral'],
+  ['16:25', 'Invited talk 4', 45, 'talk', 'Bo An'],
+  ['17:10', 'Oral presentation 3', 20, 'oral'],
+  ['17:30', 'Panel discussion', 45, 'panel'],
+  ['18:15', 'Awards & closing', 10, '', 'Organizers'],
 ];
 
-const LEGEND = [['talk', 'Invited talk'], ['oral', 'Contributed'], ['poster', 'Poster'], ['hl', 'Interactive'], ['panel', 'Panel']];
+/* Start time plus a length in minutes, as HH:MM. */
+function endTime(start, minutes) {
+  const [h, m] = start.split(':').map(Number);
+  const t = h * 60 + m + minutes;
+  return [Math.floor(t / 60), t % 60].map(n => String(n).padStart(2, '0')).join(':');
+}
+
+/* The "HH:MM" it is now in Montréal on the workshop day, else null.
+   Add ?now=HH:MM to the address to preview it on any day. */
+function workshopClock() {
+  const preview = /[?&]now=(\d{2}:\d{2})\b/.exec(window.location.search);
+  if (preview) return preview[1];
+  const f = {};
+  new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Toronto', year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  }).formatToParts(new Date()).forEach(p => { f[p.type] = p.value; });
+  return `${f.year}-${f.month}-${f.day}` === '2027-02-23' ? `${f.hour}:${f.minute}` : null;
+}
+
+const ICONS = {
+  coffee: <path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 2.5v3M12.5 2.5v3" />,
+  lunch: <path d="M4 2.5v5a3 3 0 0 0 6 0v-5M7 2.5v19M19 14V2.5c-3 1.5-4 5-4 8.5v3zM19 14v7.5" />,
+};
+
+function Avatar({person}) {
+  return <img className={styles.avatar} src={`/2027/${person.image}.webp`} alt="" loading="lazy" width="60" height="60" />;
+}
+
+function SlotBody({name, kind, detail}) {
+  if (kind === 'talk') {
+    const p = people.speakers.find(x => x.name === detail);
+    return (
+      <div className={styles.slotTalk}>
+        <Avatar person={p} />
+        <div>
+          <div className={styles.slotKind}>{name}</div>
+          <h3>{p.name}</h3>
+          <p>{p.affiliation}</p>
+        </div>
+      </div>
+    );
+  }
+  if (kind === 'brk') {
+    return <h3><svg className={styles.slotIcon} viewBox="0 0 24 24" aria-hidden="true">{ICONS[detail]}</svg>{name}</h3>;
+  }
+  if (kind === 'panel') {
+    const panel = people.speakers.filter(x => x.status === 'Confirmed');
+    return (
+      <>
+        <h3>{name}</h3>
+        <p>{panel.map(x => x.name).join(', ')}</p>
+        <div className={styles.faces}>{panel.map(x => <Avatar key={x.name} person={x} />)}</div>
+      </>
+    );
+  }
+  return <><h3>{name}</h3>{detail && <p>{detail}</p>}</>;
+}
+
+function Agenda() {
+  const [now, setNow] = useState(null);
+  useEffect(() => {
+    const tick = () => setNow(workshopClock());
+    tick();
+    const id = setInterval(tick, 30000);
+    return () => clearInterval(id);
+  }, []);
+  return (
+    <ol className={styles.agenda}>
+      {SCHEDULE.map(([start, name, dur, kind, detail]) => {
+        const end = endTime(start, dur);
+        const live = now && now >= start && now < end;
+        return (
+          <li key={start} className={clsx(styles.slot, kind && styles[kind], live && styles.isNow)}>
+            <div className={styles.slotTime}>{start} <span>– {end}</span>{live && <b className={styles.nowTag}>Now</b>}</div>
+            <div><SlotBody name={name} kind={kind} detail={detail} /></div>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
 
 const DATES = [
   ['Oct 2, 2026', 'Call for participation'],
@@ -268,17 +352,12 @@ export default function CFP2027() {
       </Section>
 
       <Section id="schedule" alt kicker="Program" title="Proposed schedule" sub="A full day built for interaction. The final agenda will be aligned with the AAAI-27 conference timetable.">
-        <div className={styles.timeline}>
-          {SCHEDULE.map(([t, name, dur, kind, desc]) => (
-            <div key={t} className={clsx(styles.slot, kind && styles[kind])}>
-              <time>{t}</time>
-              <div><b>{name}</b><span>{dur}</span>{desc && <p>{desc}</p>}</div>
-            </div>
-          ))}
-        </div>
-        <ul className={styles.legend}>
-          {LEGEND.map(([k, label]) => <li key={k} className={styles[k]}>{label}</li>)}
-        </ul>
+        <svg className={styles.divider} viewBox="0 0 170 22" aria-hidden="true">
+          <circle cx="85" cy="11" r="7" /><circle cx="85" cy="11" r="2.6" />
+          <path d="M20 11H70M100 11H150" strokeDasharray="1 8" /><path d="M20 7V15M150 7V15" />
+        </svg>
+        <p className={styles.agendaDate}>Tuesday, February 23, 2027 · Montréal time (EST)<br />Speaker order is tentative.</p>
+        <Agenda />
       </Section>
 
       <Section id="dates" kicker="Timeline" title="Important dates">
