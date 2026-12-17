@@ -50,11 +50,11 @@ const DEMOS = [
 const SCHEDULE = [
   ['08:30', 'Opening remarks', 5, '', 'Organizers'],
   ['08:35', 'Invited talk 1', 45, 'talk', 'Aaron Courville'],
-  ['09:20', 'Spotlight talks', 30, 'oral', [null, null]],
+  ['09:20', 'Spotlight talks', 30, 'oral', ['jKYIyfaiIg', 'ehmAKVIaev']],
   ['09:50', 'Coffee break', 20, 'brk', 'coffee'],
   ['10:10', 'Invited talk 2', 45, 'talk', 'Zhijing Jin'],
-  ['10:55', 'Lightning talks', 40, 'oral', 'Eight 5-minute talks. Papers to be announced.'],
-  ['11:35', 'Poster session', 60, 'poster', '20 posters.'],
+  ['10:55', 'Lightning talks', 40, 'oral', ['OiOgjjXlJK', 'a3obpohRMF', 'ccsBMMcDZN', 'eM86lFZFp0', '0TPBjb8FoW', 'UBJvK0Zsj2', 'EyWYPrfTyq', 'D7ngmHXagQ']],
+  ['11:35', 'Poster session', 60, 'poster', '21 posters.'],
   ['12:35', 'Lunch break', 85, 'brk', 'lunch'],
   ['14:00', 'Breakout discussions', 45, 'hl', 'Small groups around posted questions: what to measure, how to compare systems, how to evaluate human–agent teams. Each group reports back.'],
   ['14:45', 'Industry demo session', 45, 'hl', 'Live demos of deployed multi-agent systems. Presenters to be announced.'],
@@ -141,7 +141,7 @@ function SlotBody({start, name, kind, detail}) {
         <ol className={styles.timed}>
           {detail.map((id, i) => (
             <li key={id || i}>
-              <time>{endTime(start, i * 15)}</time>
+              <time>{endTime(start, i * (detail.length > 2 ? 5 : 15))}</time>
               {id
                 ? <a href={`https://openreview.net/forum?id=${id}`} target="_blank" rel="noopener noreferrer">{papers.find(p => p.id === id).title}</a>
                 : <span>Paper to be announced</span>}
