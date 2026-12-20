@@ -10,11 +10,6 @@
     "authors": "Zimao Song"
   },
   {
-    "id": "BLmDV93mYI",
-    "title": "Agreement Is Not Execution: Measuring Plan Compliance of LLM Agents with Paired Counterfactual Probes",
-    "authors": "Yaroslav Pelekhov"
-  },
-  {
     "id": "cSsib8ed8s",
     "title": "Auditing the Winner: An Upper Bound on What Critic Disagreement Adds Beyond the Selector on SWE-Agent Trajectories",
     "authors": "Joseph M. Morante Jr."

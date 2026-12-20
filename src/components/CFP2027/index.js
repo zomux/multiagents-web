@@ -54,7 +54,7 @@ const SCHEDULE = [
   ['09:50', 'Coffee break', 20, 'brk', 'coffee'],
   ['10:10', 'Invited talk 2', 45, 'talk', 'Zhijing Jin'],
   ['10:55', 'Lightning talks', 40, 'oral', ['OiOgjjXlJK', 'a3obpohRMF', 'ccsBMMcDZN', 'eM86lFZFp0', '0TPBjb8FoW', 'UBJvK0Zsj2', 'EyWYPrfTyq', 'D7ngmHXagQ']],
-  ['11:35', 'Poster session', 60, 'poster', '21 posters.'],
+  ['11:35', 'Poster session', 60, 'poster', '20 posters.'],
   ['12:35', 'Lunch break', 85, 'brk', 'lunch'],
   ['14:00', 'Breakout discussions', 45, 'hl', 'Small groups around posted questions: what to measure, how to compare systems, how to evaluate human–agent teams. Each group reports back.'],
   ['14:45', 'Industry demo session', 45, 'hl', 'Live demos of deployed multi-agent systems. Presenters to be announced.'],
